@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字生命：前沿科学调研报告</title>
+<style>
+  /* ── 变量 ── */
+  :root {
+    --bg:        #080c14;
+    --surface:   #0d1422;
+    --surface2:  #111928;
+    --border:    #1c2b3e;
+    --border2:   #243347;
+    --text:      #ddd8cf;
+    --muted:     #6e84a0;
+    --accent:    #00c4a0;
+    --accent2:   #00e8be;
+    --amber:     #f0b429;
+    --red:       #e05858;
+    --green:     #3ecf8e;
+    --blue:      #4d9fff;
+    --serif:     'Georgia', 'Noto Serif SC', '宋体', serif;
+    --sans:      '-apple-system', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    --mono:      'SF Mono', 'Fira Code', 'Courier New', monospace;
+    --radius:    8px;
+    --sidebar-w: 260px;
+    --max-w:     780px;
+  }
+
+  /* ── 重置 ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+  ::selection { background: rgba(0,196,160,.25); color: #fff; }
+
+  /* ── 进度条 ── */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 1000;
+    transition: width .1s linear;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* ── 布局 ── */
+  .layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* ── 侧边栏 ── */
+  #sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 40px 0 40px 32px;
+    border-right: 1px solid var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .sidebar-logo svg { flex-shrink: 0; }
+  .sidebar-logo-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .toc-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .toc-list { list-style: none; }
+  .toc-list li { margin-bottom: 2px; }
+  .toc-link {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 12px 5px 14px;
+    border-left: 2px solid transparent;
+    border-radius: 0 4px 4px 0;
+    transition: color .2s, border-color .2s, background .2s;
+    line-height: 1.5;
+  }
+  .toc-link:hover { color: var(--text); background: rgba(255,255,255,.04); }
+  .toc-link.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(0,196,160,.07);
+  }
+
+  .sidebar-verdict {
+    margin-top: 36px;
+    padding: 16px;
+    background: rgba(240,180,41,.06);
+    border: 1px solid rgba(240,180,41,.2);
+    border-radius: var(--radius);
+  }
+  .sidebar-verdict-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .sidebar-verdict p {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .verdict-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 10px;
+    background: rgba(240,180,41,.15);
+    border: 1px solid rgba(240,180,41,.4);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: .05em;
+  }
+
+  /* ── 主内容 ── */
+  main {
+    padding: 0 60px 100px 60px;
+    max-width: calc(var(--max-w) + 120px);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+    overflow: hidden;
+  }
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    opacity: .3;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: rgba(0,196,160,.1);
+    border: 1px solid rgba(0,196,160,.25);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: #fff;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+  }
+  .hero-meta-item { display: flex; align-items: center; gap: 6px; }
+  .hero-meta-item svg { opacity: .5; flex-shrink: 0; }
+
+  /* ── 核心结论卡 ── */
+  .verdict-card {
+    margin: 0 0 60px;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, rgba(240,180,41,.07) 0%, rgba(240,180,41,.03) 100%);
+    border: 1px solid rgba(240,180,41,.25);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--amber), rgba(240,180,41,.3));
+  }
+  .verdict-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .verdict-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .verdict-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .verdict-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .tag {
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag-amber { background: rgba(240,180,41,.12); border: 1px solid rgba(240,180,41,.3); color: var(--amber); }
+  .tag-cyan  { background: rgba(0,196,160,.1);   border: 1px solid rgba(0,196,160,.25); color: var(--accent); }
+  .tag-red   { background: rgba(224,88,88,.1);   border: 1px solid rgba(224,88,88,.25); color: var(--red); }
+
+  /* ── 章节 ── */
+  .section {
+    margin-bottom: 72px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--border2);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 56px;
+    text-align: right;
+  }
+  .section-title-wrap { flex: 1; }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+
+  /* ── 正文排版 ── */
+  .content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .content h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px; height: 15px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .content p {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .content ul, .content ol {
+    margin: 12px 0 16px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .content ul li, .content ol li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .content ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 5px;
+  }
+  .content ol { counter-reset: ol-counter; }
+  .content ol li { counter-increment: ol-counter; }
+  .content ol li::before {
+    content: counter(ol-counter) '.';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  strong { color: #fff; font-weight: 600; }
+  em { color: var(--accent); font-style: normal; font-weight: 500; }
+
+  /* ── 块引用 / 注意框 ── */
+  .callout {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .callout-warn {
+    background: rgba(240,180,41,.07);
+    border-left: 3px solid var(--amber);
+    color: rgba(240,180,41,.9);
+  }
+  .callout-info {
+    background: rgba(0,196,160,.06);
+    border-left: 3px solid var(--accent);
+    color: var(--text);
+  }
+  .callout-danger {
+    background: rgba(224,88,88,.07);
+    border-left: 3px solid var(--red);
+    color: var(--text);
+  }
+  .callout strong { color: inherit; }
+
+  /* ── 表格 ── */
+  .table-wrap {
+    margin: 20px 0;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr {
+    background: var(--surface2);
+  }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,.025); }
+  tbody td {
+    padding: 11px 16px;
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody td:first-child { color: #fff; font-weight: 500; }
+
+  /* ── 路线图 ── */
+  .roadmap { margin: 20px 0; }
+  .roadmap-item {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    padding-bottom: 28px;
+  }
+  .roadmap-item:last-child { padding-bottom: 0; }
+  .roadmap-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 38px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border2);
+  }
+  .roadmap-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+  .roadmap-dot.done {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,196,160,.1);
+  }
+  .roadmap-dot.current {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(240,180,41,.1);
+    box-shadow: 0 0 0 4px rgba(240,180,41,.15);
+  }
+  .roadmap-dot.future {
+    border-color: var(--border2);
+    color: var(--muted);
+  }
+  .roadmap-body { flex: 1; padding-top: 8px; }
+  .roadmap-body-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .roadmap-body-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .roadmap-body p {
+    font-size: 13px;
+    margin-bottom: 0;
+    color: var(--muted);
+  }
+
+  /* ── 对比卡 ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .compare-card {
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .compare-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .compare-card-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .compare-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row-label { color: var(--muted); }
+  .compare-row-val { font-weight: 600; }
+  .val-high { color: var(--green); }
+  .val-mid  { color: var(--amber); }
+  .val-low  { color: var(--red); }
+
+  /* ── 科学家卡 ── */
+  .scientist-card {
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 28px;
+  }
+  .scientist-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  .scientist-avatar {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0,196,160,.3), rgba(77,159,255,.3));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .scientist-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .scientist-title { font-size: 12px; color: var(--muted); }
+  .scientist-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scientist-tag {
+    padding: 2px 10px;
+    background: rgba(77,159,255,.1);
+    border: 1px solid rgba(77,159,255,.2);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--blue);
+  }
+
+  /* ── 论文卡 ── */
+  .paper-list { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+  .paper-card {
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color .2s;
+  }
+  .paper-card:hover { border-color: var(--border2); }
+  .paper-num {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: rgba(0,196,160,.1);
+    border: 1px solid rgba(0,196,160,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .paper-body { flex: 1; }
+  .paper-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .paper-journal {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+  }
+  .paper-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── 竞争格局徽章 ── */
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge-us    { background: rgba(77,159,255,.12); color: var(--blue); }
+  .badge-cn    { background: rgba(62,207,142,.1);  color: var(--green); }
+  .badge-au    { background: rgba(240,180,41,.1);  color: var(--amber); }
+  .badge-intl  { background: rgba(160,100,240,.1); color: #b07ef5; }
+  .badge-com   { background: rgba(0,196,160,.1);   color: var(--accent); }
+  .badge-acad  { background: rgba(110,132,160,.1); color: var(--muted); }
+
+  /* ── 投资框架 ── */
+  .timeline { position: relative; padding-left: 28px; margin: 20px 0; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 10px; bottom: 10px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--border2));
+  }
+  .timeline-item { position: relative; margin-bottom: 28px; }
+  .timeline-dot {
+    position: absolute;
+    left: -28px; top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border2);
+    background: var(--bg);
+  }
+  .timeline-dot.t-now   { border-color: var(--red);   background: rgba(224,88,88,.15); }
+  .timeline-dot.t-watch { border-color: var(--amber);  background: rgba(240,180,41,.15); }
+  .timeline-dot.t-entry { border-color: var(--accent); background: rgba(0,196,160,.15); }
+  .timeline-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .timeline-label.t-now   { color: var(--red); }
+  .timeline-label.t-watch { color: var(--amber); }
+  .timeline-label.t-entry { color: var(--accent); }
+  .timeline-body { font-size: 13.5px; color: var(--text); line-height: 1.75; }
+
+  /* ── 检查清单 ── */
+  .checklist { margin: 16px 0; }
+  .check-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .check-icon { flex-shrink: 0; margin-top: 2px; }
+  .check-pri-high .check-icon { color: var(--red); }
+  .check-pri-mid  .check-icon { color: var(--amber); }
+  .check-pri-low  .check-icon { color: var(--muted); }
+
+  /* ── 词汇表 ── */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .gloss-item {
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .gloss-term { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .gloss-def  { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 6px; }
+  .gloss-analogy {
+    font-size: 11px;
+    color: rgba(0,196,160,.7);
+    padding-left: 8px;
+    border-left: 2px solid rgba(0,196,160,.3);
+    line-height: 1.5;
+  }
+
+  /* ── 总结卡 ── */
+  .summary-card {
+    margin-top: 60px;
+    padding: 36px 40px;
+    background: linear-gradient(135deg, rgba(0,196,160,.06) 0%, rgba(77,159,255,.04) 100%);
+    border: 1px solid rgba(0,196,160,.2);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .summary-card h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .summary-card p {
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 16px;
+  }
+  .summary-points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 520px;
+    margin: 20px auto 0;
+    text-align: left;
+  }
+  .summary-pt {
+    display: flex;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .summary-pt-icon { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
+
+  /* ── 页脚 ── */
+  footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── 响应式 ── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    #sidebar { display: none; }
+    main { padding: 0 24px 80px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .glossary-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .section-num { font-size: 32px; min-width: 40px; }
+    .section-title { font-size: 18px; }
+    main { padding: 0 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 进度条 -->
+<div id="progress"></div>
+
+<div class="layout">
+
+  <!-- ── 侧边栏 ── -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="3" fill="var(--accent)"/>
+        <circle cx="4"  cy="6"  r="2" fill="var(--accent)" opacity=".4"/>
+        <circle cx="20" cy="6"  r="2" fill="var(--accent)" opacity=".4"/>
+        <circle cx="4"  cy="18" r="2" fill="var(--accent)" opacity=".4"/>
+        <circle cx="20" cy="18" r="2" fill="var(--accent)" opacity=".4"/>
+        <line x1="12" y1="9"  x2="5.5"  y2="7.5"  stroke="var(--accent)" stroke-width="1" opacity=".3"/>
+        <line x1="12" y1="9"  x2="18.5" y2="7.5"  stroke="var(--accent)" stroke-width="1" opacity=".3"/>
+        <line x1="12" y1="15" x2="5.5"  y2="16.5" stroke="var(--accent)" stroke-width="1" opacity=".3"/>
+        <line x1="12" y1="15" x2="18.5" y2="16.5" stroke="var(--accent)" stroke-width="1" opacity=".3"/>
+      </svg>
+      <span class="sidebar-logo-text">Digital Life Report</span>
+    </div>
+
+    <div class="toc-label">目录</div>
+    <ul class="toc-list">
+      <li><a class="toc-link" href="#s1">一、什么是数字生命</a></li>
+      <li><a class="toc-link" href="#s2">二、技术进展路线图</a></li>
+      <li><a class="toc-link" href="#s3">三、Eon Systems 争议</a></li>
+      <li><a class="toc-link" href="#s4">四、科学家：马雷</a></li>
+      <li><a class="toc-link" href="#s5">五、全球竞争格局</a></li>
+      <li><a class="toc-link" href="#s6">六、商业机会</a></li>
+      <li><a class="toc-link" href="#s7">七、反向论证</a></li>
+      <li><a class="toc-link" href="#s8">八、可防御资产</a></li>
+      <li><a class="toc-link" href="#s9">九、投资决策框架</a></li>
+      <li><a class="toc-link" href="#s10">十、调研建议</a></li>
+      <li><a class="toc-link" href="#glossary">附录：术语速查</a></li>
+    </ul>
+
+    <div class="sidebar-verdict">
+      <div class="sidebar-verdict-label">核心结论</div>
+      <p>技术真实，商业主体缺失。当前不宜重仓，值得建立信息优先权。</p>
+      <div class="verdict-badge">5年跟踪标的</div>
+    </div>
+  </nav>
+
+  <!-- ── 主内容 ── -->
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-tag">前沿科学 · 投资调研</div>
+      <h1>数字生命<br>前沿科学方向调研报告</h1>
+      <div class="hero-sub">
+        <span class="hero-meta-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          2026年4月
+        </span>
+        <span class="hero-meta-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          投资人 / 商业决策者
+        </span>
+        <span class="hero-meta-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          面向理工科背景读者
+        </span>
+      </div>
+    </section>
+
+    <!-- 核心结论卡 -->
+    <div class="verdict-card">
+      <div class="verdict-card-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="verdict-card-label">核心结论</span>
+      </div>
+      <p>这是一个<strong>真实的科学前沿方向</strong>，不是概念炒作。从线虫到果蝇的进展有实质性科学价值，马雷团队的工作在国际上处于第一梯队。但目前<strong>没有可直接投资的中国商业主体</strong>，商业变现路径均需3-7年以上，大厂随时可能以资源优势入场。</p>
+      <div class="verdict-tags">
+        <span class="tag tag-amber">5年跟踪标的</span>
+        <span class="tag tag-cyan">建立信息优先权</span>
+        <span class="tag tag-red">当前不宜重仓</span>
+      </div>
+    </div>
+
+    <!-- ── 第一章 ── -->
+    <section class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div class="section-title-wrap">
+          <div class="section-title">什么是"数字生命"</div>
+          <div class="section-subtitle">方向全景与技术三要素</div>
+        </div>
+      </div>
+      <div class="content">
+        <p>用计算机完整复现一个生物体的神经系统、身体与环境的交互，使其在数字世界中表现出与真实生物一致的行为。通俗地说：不是拍一部动画片模仿果蝇，而是把果蝇大脑的"电路"真实地搬进计算机，让它自己"想"出如何行走。</p>
+
+        <h3>① 连接组学（Connectomics）：绘制大脑的"电路图"</h3>
+        <p>把大脑想象成一块超高密度的集成电路，每个神经元是一个逻辑门，突触是连接导线。连接组学就是把这块芯片的所有连接关系完整画出来。</p>
+        <p><strong>具体做法</strong>：将生物脑组织切成纳米级薄片（约30-50 nm），用扫描电子显微镜逐层成像，再用 AI 自动识别神经元边界、追踪轴突走向，重建三维连接图谱。</p>
+        <div class="callout callout-warn">
+          <strong>难度参考：</strong>果蝇全脑（125,000个神经元）的图谱重建（FlyWire项目，普林斯顿+哈佛）耗费数亿美元和数年时间，是人类已完成的最复杂生物连接组。
+        </div>
+
+        <h3>② 全脑仿真（WBE）：让电路图"跑起来"</h3>
+        <p>有了芯片的电路图还不够，你还需要知道每个逻辑门的电气特性，才能仿真整块芯片的运算行为。类比到大脑：需要为每个神经元建立描述其膜电位变化的数学模型（Hodgkin-Huxley方程组），然后在GPU集群上并行求解数十万个耦合的微分方程。</p>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-card-title">高精度路线</div>
+            <div class="compare-card-sub">马雷团队代表</div>
+            <div class="compare-row"><span class="compare-row-label">生物真实性</span><span class="compare-row-val val-high">高</span></div>
+            <div class="compare-row"><span class="compare-row-label">计算效率</span><span class="compare-row-val val-low">慢（需GPU集群）</span></div>
+            <div class="compare-row"><span class="compare-row-label">科学严谨性</span><span class="compare-row-val val-high">已同行评审</span></div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-card-title">低维度路线</div>
+            <div class="compare-card-sub">Eon Systems 代表</div>
+            <div class="compare-row"><span class="compare-row-label">生物真实性</span><span class="compare-row-val val-mid">低—中</span></div>
+            <div class="compare-row"><span class="compare-row-label">计算效率</span><span class="compare-row-val val-high">快</span></div>
+            <div class="compare-row"><span class="compare-row-label">科学严谨性</span><span class="compare-row-val val-low">尚未发表</span></div>
+          </div>
+        </div>
+
+        <h3>③ 具身仿真（Embodied Simulation）：给大脑装上身体</h3>
+        <p>有了能运行的"数字大脑"后，还需要接上虚拟身体（肌肉、骨骼）和物理环境（重力、介质阻力），才能验证大脑输出是否产生真实行为。</p>
+        <p><strong>闭环流程</strong>：大脑模型输出运动指令 → 物理引擎（MuJoCo）驱动虚拟肌肉 → 传感器反馈回大脑 → 形成感知-运动闭环。这正是 Eon Systems 2026年3月的核心贡献。</p>
+        <div class="callout callout-info">
+          <strong>三要素的逻辑关系</strong>：连接组 → 仿真模型 → 具身验证，缺少任何一环都无法称为完整的"数字生命"。
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第二章 ── -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div class="section-title-wrap">
+          <div class="section-title">技术进展路线图</div>
+          <div class="section-subtitle">每一步都是独立的技术登月</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="roadmap">
+          <div class="roadmap-item">
+            <div class="roadmap-dot done">✓</div>
+            <div class="roadmap-body">
+              <div class="roadmap-body-title">第一代：OpenWorm · 秀丽线虫（先驱）</div>
+              <div class="roadmap-body-meta"><span>302 神经元</span><span>2014+</span><span class="tag tag-cyan" style="font-size:11px;padding:1px 8px;">开源</span></div>
+              <p>开源社区驱动，大量简化假设，验证了方法论可行性，但精度有限。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot done">✓</div>
+            <div class="roadmap-body">
+              <div class="roadmap-body-title">第二代：BAAIWorm / 天宝 · 线虫（高精度）</div>
+              <div class="roadmap-body-meta"><span>302 神经元</span><span>2024.12</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">Nature 封面</span></div>
+              <p>马雷团队（北大/智源），多舱室神经元模型，精度比 OpenWorm 高10-100倍，首次实现完整闭环行为。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot current">★</div>
+            <div class="roadmap-body">
+              <div class="roadmap-body-title">第三代：Eon Systems · 果蝇（具身仿真）</div>
+              <div class="roadmap-body-meta"><span>125,000 神经元</span><span>2026.03</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">争议中</span></div>
+              <p>首次实现果蝇级别脑-身闭环，病毒式传播，但专业批评明显，尚无同行评审论文。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot future">?</div>
+            <div class="roadmap-body">
+              <div class="roadmap-body-title">第四代（目标）：小鼠全脑仿真</div>
+              <div class="roadmap-body-meta"><span>7,000万 神经元</span><span>~2028</span><span style="color:var(--muted);font-size:12px;">Eon 计划</span></div>
+              <p>从果蝇到小鼠神经元增加<strong>560倍</strong>，突触复杂度超线性增长。技术路线未验证。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot future">∞</div>
+            <div class="roadmap-body">
+              <div class="roadmap-body-title">远期：人脑</div>
+              <div class="roadmap-body-meta"><span>860亿 神经元</span><span>未定</span></div>
+              <p>多方长期愿景。与小鼠相比再增加1,200倍，理论可行性存在根本争议。</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-danger">
+          <strong>⚠ 重要警示</strong>：路线图看似线性，实为指数跳跃。每一步都可能是需要全新理论突破的独立难题，不能视为"更多时间+更快计算机"就能解决。
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第三章 ── -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div class="section-title-wrap">
+          <div class="section-title">Eon Systems 事件及争议分析</div>
+          <div class="section-subtitle">技术价值与叙事夸大的分离</div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>事件经过</h3>
+        <p>2026年3月，旧金山初创公司 Eon Systems 在 YouTube 发布视频，声称实现"全球首个多行为全脑仿真"，展示数字果蝇行走、清洁触须等行为。Elon Musk 在 X 上评论，引发全球数千万次曝光。</p>
+
+        <h3>技术成果（客观层面）</h3>
+        <ul>
+          <li>基于 FlyWire 开放连接组（125,000 神经元 + 5,000万突触）构建神经网络模型</li>
+          <li>结合机器学习预测每个神经元的神经递质类型（兴奋/抑制）</li>
+          <li>将大脑模型连接到 MuJoCo 物理引擎中的虚拟果蝇身体</li>
+          <li>首次演示了连接组约束下的多种行为</li>
+        </ul>
+
+        <h3>专业批评（有据可查）</h3>
+        <div class="callout callout-danger">
+          <strong>方法论层面</strong>：神经元静息态为 0 Hz，靠人工"电击"触发行为，而非完整感知驱动。关键运动神经元在扫描数据中存在缺失，模型不完整。
+        </div>
+        <div class="callout callout-danger">
+          <strong>功能层面</strong>：数字果蝇无饥饿感、无恐惧、无学习、无神经可塑性。行为中物理引擎（身体）承担了大量"智能"工作，神经调质（多巴胺、血清素）与胶质细胞在模型中完全缺失。
+        </div>
+        <div class="callout callout-warn">
+          <strong>叙事层面</strong>：多位神经科学家称"上传了果蝇"是"严重误导"（grossly misrepresenting）。技术上准确的描述应为："连接组约束的脑体闭环感知运动回路的首次集成"。核心方法尚无同行评审论文。
+        </div>
+
+        <h3>历史先例的警示</h3>
+        <p>欧盟"人脑计划"（HBP，2013-2023）以类似叙事启动，获10亿欧元资金，<strong>750名神经科学家联署公开信批评</strong>，2023年结束时未能仿真完整人脑。</p>
+
+        <h3>综合判断</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>维度</th><th>判断</th></tr></thead>
+            <tbody>
+              <tr><td>技术价值</td><td>真实存在，具身仿真是方法论上的实质进展</td></tr>
+              <tr><td>叙事可信度</td><td><span style="color:var(--red)">存在明显夸大</span>，"果蝇→鼠→人"路线在科学界争议极大</td></tr>
+              <tr><td>投资者启示</td><td>炒作周期已来临，需清晰区分技术价值与"意识上传"叙事</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第四章 ── -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div class="section-title-wrap">
+          <div class="section-title">核心科学家：马雷</div>
+          <div class="section-subtitle">北京大学 · 中国数字生命第一梯队</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="scientist-card">
+          <div class="scientist-header">
+            <div class="scientist-avatar">马</div>
+            <div>
+              <div class="scientist-name">马 雷</div>
+              <div class="scientist-title">北京大学未来技术学院研究员 / 博导 · 国家生物医学成像科学中心</div>
+            </div>
+          </div>
+          <div class="scientist-tags">
+            <span class="scientist-tag">北大人工智能研究院</span>
+            <span class="scientist-tag">中国科学院</span>
+            <span class="scientist-tag">北京智源人工智能研究院（BAAI）</span>
+            <span class="scientist-tag">博古睿学者 2025</span>
+            <span class="scientist-tag">maleilab.cn</span>
+          </div>
+        </div>
+
+        <h3>代表性论文</h3>
+        <div class="paper-list">
+          <div class="paper-card">
+            <div class="paper-num">①</div>
+            <div class="paper-body">
+              <div class="paper-title">天宝 / BAAIWorm — 全整合秀丽线虫模型</div>
+              <div class="paper-journal">Nature Computational Science · 2024年12月 · 封面文章</div>
+              <div class="paper-desc">全球精度最高的线虫整合仿真模型。302个神经元用多舱室模型表示（类比：分布参数而非集总参数建模），96个肌肉细胞耦合液态流体动力学。首次实现完整感知-神经-运动闭环（食物浓度梯度 → 锯齿形趋食运动）。比 OpenWorm 精度高10-100倍。</div>
+            </div>
+          </div>
+          <div class="paper-card">
+            <div class="paper-num">②</div>
+            <div class="paper-body">
+              <div class="paper-title">数字肾脏科学计划</div>
+              <div class="paper-journal">National Science Review · 2025</div>
+              <div class="paper-desc">将"数字生命"方法论从神经系统扩展到器官层级。建立可仿真的肾功能计算模型，用于药物肾毒性测试和个性化用药预测。<strong>商业化潜力最明确的方向</strong>。</div>
+            </div>
+          </div>
+          <div class="paper-card">
+            <div class="paper-num">③</div>
+            <div class="paper-body">
+              <div class="paper-title">精细神经元动力学快速求解</div>
+              <div class="paper-journal">Nature Communications · 2023</div>
+              <div class="paper-desc">开发 GPU 并行算法，将高精度 Hodgkin-Huxley 方程的求解速度提升约100倍。这是天宝模型的底层技术支撑——没有这项工作，高精度线虫仿真无法实时运行。</div>
+            </div>
+          </div>
+          <div class="paper-card">
+            <div class="paper-num">④</div>
+            <div class="paper-body">
+              <div class="paper-title">SCN 神经元时间编码机制</div>
+              <div class="paper-journal">Cell Research · 2024 · 封面文章</div>
+              <div class="paper-desc">研究大脑"生物钟"核心区域（视交叉上核，SCN）如何编码时间信息，为时序动态建模提供实验基础。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>在全球格局中的定位</strong>：马雷团队代表"高精度、生物物理真实性优先"路线，与 Eon Systems 的"低维度、快速具身化"路线形成对比。前者更接近科学真相，后者更容易产生可展示的演示效果。在5-10年时间尺度上孰优孰劣尚无定论。
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第五章 ── -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div class="section-title-wrap">
+          <div class="section-title">全球竞争格局</div>
+          <div class="section-subtitle">小团队护城河极为薄弱</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>机构</th><th>国家</th><th>性质</th><th>代表成果</th><th>商业化</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Eon Systems</td>
+                <td><span class="badge badge-us">美国</span></td>
+                <td><span class="badge badge-com">初创</span></td>
+                <td>数字果蝇（2026.03）</td>
+                <td>早期，K1 Investment</td>
+              </tr>
+              <tr>
+                <td>马雷课题组 / BAAI</td>
+                <td><span class="badge badge-cn">中国</span></td>
+                <td><span class="badge badge-acad">学术+国家</span></td>
+                <td>天宝/BAAIWorm，数字肾脏</td>
+                <td>技术储备阶段</td>
+              </tr>
+              <tr>
+                <td>FlyWire（普林斯顿+哈佛）</td>
+                <td><span class="badge badge-us">美国</span></td>
+                <td><span class="badge badge-acad">学术</span></td>
+                <td>完整果蝇连接组数据</td>
+                <td>开放数据，非商业</td>
+              </tr>
+              <tr>
+                <td>Allen Brain Institute</td>
+                <td><span class="badge badge-us">美国</span></td>
+                <td><span class="badge badge-acad">非营利</span></td>
+                <td>20年脑图谱积累</td>
+                <td>开放数据，无商业化</td>
+              </tr>
+              <tr>
+                <td>Omniscient Neurotechnology</td>
+                <td><span class="badge badge-au">澳大利亚</span></td>
+                <td><span class="badge badge-com">商业</span></td>
+                <td>FDA 认证 Quicktome</td>
+                <td>成熟，Series D $36M</td>
+              </tr>
+              <tr>
+                <td>Zetta AI</td>
+                <td><span class="badge badge-us">美国</span></td>
+                <td><span class="badge badge-com">商业</span></td>
+                <td>连接组重建工业化工具</td>
+                <td>早期</td>
+              </tr>
+              <tr>
+                <td>Google DeepMind / Janelia</td>
+                <td><span class="badge badge-us">美国</span></td>
+                <td><span class="badge badge-acad">大厂+学术</span></td>
+                <td>H01 人脑皮层连接组</td>
+                <td>科研，暂未商业化</td>
+              </tr>
+              <tr>
+                <td>OpenWorm</td>
+                <td><span class="badge badge-intl">开源</span></td>
+                <td><span class="badge badge-acad">非营利</span></td>
+                <td>C. elegans 开源仿真</td>
+                <td>无</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-warn">
+          <strong>⚠ 大厂风险</strong>：Allen Brain Institute 拥有20年数据积累，Google/Janelia 拥有无限算力，Zetta AI 在连接组重建工具链上已有工业化能力。一旦这个方向被大厂认定为战略方向，小团队护城河极为薄弱。
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第六章 ── -->
+    <section class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <div class="section-title-wrap">
+          <div class="section-title">商业机会与投资判断</div>
+          <div class="section-subtitle">近期落地方向 · 市场规模 · 主要障碍</div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>近期（1-3年）可能落地</h3>
+        <ol>
+          <li><strong>科研仿真工具平台（SaaS）</strong>：数字线虫/果蝇作为标准化实验平台，出租给药企和学术机构。类比：Schrödinger 为化学仿真提供 SaaS，市值曾超100亿美元。马雷团队 GPU 仿真框架是直接技术储备。</li>
+          <li><strong>数字器官辅助药物研发</strong>：AI 制药市场2025年约69亿美元，增速显著。马雷"数字肾脏"计划直接瞄准药物肾毒性测试，是目前最具体的商业化路径。</li>
+          <li><strong>神经形态计算验证平台</strong>：数字大脑是验证类脑芯片的终极 benchmark。神经形态计算市场预计2030年达68亿美元。浙大 Darwin3、英特尔 Loihi2 均需大规模神经仿真验证。</li>
+        </ol>
+
+        <h3>中期（3-7年）潜在方向</h3>
+        <ol start="4">
+          <li><strong>具身 AI 训练基础设施</strong>：数字生物仿真环境用于强化学习，提供比现有物理引擎更真实的生物动力学</li>
+          <li><strong>BCI 信号解读参考图谱</strong>：BCI 市场2034年预计128亿美元，数字大脑可作为脑机接口信号解读的"参考字典"</li>
+        </ol>
+
+        <h3>商业价值粗估</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方向</th><th>潜在市场</th><th>马雷相关度</th><th>变现时间</th></tr></thead>
+            <tbody>
+              <tr><td>AI药物研发工具（数字器官）</td><td>$69亿（2025）</td><td><span style="color:var(--green)">高</span></td><td>3-5年</td></tr>
+              <tr><td>科研SaaS平台</td><td>小众高利润</td><td><span style="color:var(--green)">高</span></td><td>2-4年</td></tr>
+              <tr><td>神经形态计算验证</td><td>$68亿（2030）</td><td><span style="color:var(--amber)">中</span></td><td>4-6年</td></tr>
+              <tr><td>BCI参考图谱</td><td>$128亿（2034）</td><td><span style="color:var(--red)">低—中</span></td><td>7-10年</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>主要障碍</h3>
+        <ol>
+          <li><strong>算力扩展瓶颈</strong>：从302→125,000已耗巨资，到小鼠（+23万倍）尚无清晰技术路线</li>
+          <li><strong>精度-速度 tradeoff</strong>：高精度模型计算极慢；低精度模型牺牲生物真实性，可能丧失科学价值</li>
+          <li><strong>数据壁垒</strong>：完整连接组获取需大型电镜设施+数年人工标注，FlyWire耗资数亿美元</li>
+          <li><strong>商业验证空白</strong>：迄今无任何数字生物工具被药企用于真实研发决策</li>
+          <li><strong>学术体制障碍</strong>：马雷团队在国家体制内，IP归属和成果转化路径不透明</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── 第七章 ── -->
+    <section class="section" id="s7">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <div class="section-title-wrap">
+          <div class="section-title">反向论证</div>
+          <div class="section-subtitle">为什么这件事可能根本走不通</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="callout callout-warn">
+          这一章是给过于乐观的判断降温。投资决策必须认真对待失败场景。
+        </div>
+
+        <h3>科学层面的根本质疑</h3>
+        <p><strong>"连接图谱 → 行为"这条因果链本身未被证立</strong>。当前所有数字生命模型有一个共同的未验证假设：只要知道神经元的连接关系，就能预测生物体的行为。但神经科学界对此存在重大争议：</p>
+        <ul>
+          <li><strong>神经调质缺失</strong>：多巴胺、血清素等化学信号完全缺失，但它们是调节动物行为的核心因素</li>
+          <li><strong>胶质细胞缺失</strong>：大脑中胶质细胞数量与神经元相当，其功能被当前模型完全忽略</li>
+          <li><strong>静态快照问题</strong>：连接组是某一时刻的结构截图，不包含突触可塑性（学习与记忆的物理基础）</li>
+          <li><strong>仿真 ≠ 等价</strong>：数字果蝇能走路，不代表它在"感知"——结构复现与功能等价是两件不同的事</li>
+        </ul>
+        <p>从线虫（302）到果蝇（125,000）已是方法论的重大挑战，从果蝇到小鼠（7000万）是560倍的进一步跳跃。这不是"更快的计算机+更多时间"就能解决的问题，可能需要全新的理论突破。</p>
+
+        <h3>商业层面的根本质疑</h3>
+        <ul>
+          <li><strong>没有可投资的商业主体</strong>：马雷课题组是学术单位；Eon Systems 是美国公司，中国资本进入有地缘政治障碍；国内尚无以此为核心技术的商业主体</li>
+          <li><strong>大厂降维打击风险</strong>：Allen Brain Institute（20年数据积累）、Google DeepMind（Janelia合作）、Zetta AI——一旦方向被证明可行，小团队护城河几乎为零</li>
+          <li><strong>投资回收期问题</strong>：变现周期可能15-20年，一般 VC 结构无法承载</li>
+        </ul>
+
+        <h3>中国特有的额外风险</h3>
+        <ul>
+          <li>国内电镜成像、自动化神经元重建的硬件基础设施弱于美欧</li>
+          <li>数据安全法限制跨境学术合作，而该方向强依赖 FlyWire 等国际开放数据集</li>
+          <li>国家级设施资金稳定但决策周期长，不适合需要快速迭代的商业竞争节奏</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 第八章 ── -->
+    <section class="section" id="s8">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <div class="section-title-wrap">
+          <div class="section-title">可防御资产分析</div>
+          <div class="section-subtitle">核心投资逻辑检验</div>
+        </div>
+      </div>
+      <div class="content">
+        <p>真正的商业壁垒最终来自于谁建立了独特的、难以复现的资产。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>资产类型</th><th>马雷课题组</th><th>Eon Systems</th><th>Allen Institute</th><th>Google/Janelia</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>专有数据积累</td>
+                <td><span style="color:var(--amber)">中（NBIC设施）</span></td>
+                <td><span style="color:var(--red)">低（依赖开放）</span></td>
+                <td><span style="color:var(--green)">极高（20年）</span></td>
+                <td><span style="color:var(--green)">高</span></td>
+              </tr>
+              <tr>
+                <td>仿真工具链</td>
+                <td><span style="color:var(--amber)">中（GPU框架）</span></td>
+                <td><span style="color:var(--amber)">中（MuJoCo）</span></td>
+                <td><span style="color:var(--green)">高</span></td>
+                <td><span style="color:var(--green)">极高</span></td>
+              </tr>
+              <tr>
+                <td>人才壁垒</td>
+                <td><span style="color:var(--amber)">中（学术体系）</span></td>
+                <td><span style="color:var(--amber)">中（小团队）</span></td>
+                <td><span style="color:var(--green)">高</span></td>
+                <td><span style="color:var(--green)">极高</span></td>
+              </tr>
+              <tr>
+                <td>商业主体清晰度</td>
+                <td><span style="color:var(--red)">低（无商业实体）</span></td>
+                <td><span style="color:var(--amber)">中（早期初创）</span></td>
+                <td><span style="color:var(--red)">低（非营利）</span></td>
+                <td><span style="color:var(--red)">低（暂非战略）</span></td>
+              </tr>
+              <tr>
+                <td>监管合规壁垒</td>
+                <td><span style="color:var(--amber)">中（国内政策）</span></td>
+                <td><span style="color:var(--amber)">中</span></td>
+                <td><span style="color:var(--green)">高（FDA路径）</span></td>
+                <td><span style="color:var(--red)">低</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-warn">
+          <strong>当前判断</strong>：这个方向所有主要玩家的可防御资产均不强。真正的商业壁垒将属于第一个建立"专有高分辨率连接组数据库"或"经药企验证的仿真平台"的团队。谁先完成这两件事，谁才真正有护城河。
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第九章 ── -->
+    <section class="section" id="s9">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <div class="section-title-wrap">
+          <div class="section-title">投资决策框架</div>
+          <div class="section-subtitle">当前姿势 · 触发条件 · 合理行动</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot t-now"></div>
+            <div class="timeline-label t-now">现在（2026年）— 观察，不出手</div>
+            <div class="timeline-body">
+              核心原因：没有可投的商业主体，没有商业验证先例，技术路线尚未被同行评审确认。<br><br>
+              <strong>观察指标：</strong><br>
+              · Eon Systems 是否在2026-2027年发表同行评审论文<br>
+              · 马雷团队或智源是否有 spin-off 动作<br>
+              · 是否出现第一家被大型药企采购数字生物工具的公司
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot t-watch"></div>
+            <div class="timeline-label t-watch">中期（3-5年）— 入场触发条件</div>
+            <div class="timeline-body">
+              满足以下<strong>任意两条</strong>可考虑介入：<br><br>
+              1. 出现经同行评审、具备可重复性的果蝇/线虫全脑仿真结果<br>
+              2. 有大型药企（辉瑞/礼来/阿斯利康等）真实采购数字生物仿真工具<br>
+              3. 小鼠级别仿真出现清晰可行的技术路线<br>
+              4. 国内出现以此为核心技术、有明确IP权属的商业主体<br>
+              5. 马雷团队宣布商业化计划或成立公司
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot t-entry"></div>
+            <div class="timeline-label t-entry">当前最合理行动（不花钱但有价值）</div>
+            <div class="timeline-body">
+              1. <strong>建立与马雷实验室的直接联系</strong>：了解产业化计划、IP 归属、合作意向<br>
+              2. <strong>跟踪 Eon Systems 融资动态</strong>：若完成 B 轮并有药企参与，评估海外配置<br>
+              3. <strong>关注智源（BAAI）商业化路径</strong>：了解数字生命是否在其产业化议程中<br>
+              4. <strong>列入"5年观察名单"</strong>，每半年更新信息，设定入场条件
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第十章 ── -->
+    <section class="section" id="s10">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <div class="section-title-wrap">
+          <div class="section-title">下一步深度调研建议</div>
+          <div class="section-subtitle">优先级排序</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="checklist">
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>【高】BAAIWorm 论文全文</strong>（Nature Comp. Sci., 2024）— 判断技术路线的科学严谨性</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>【高】LessWrong 批评文章</strong>《No, we haven't uploaded a fly yet》— 了解专业反驳论点</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>【高】接触马雷实验室</strong>（maleilab.cn）— 重点问：有无产业化计划？IP 归谁？</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【中】Eon Systems 技术博客 + 创始人背景</strong>（Alex Wissner-Gross，MIT Media Lab）— 判断团队可信度</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【中】Allen Brain Institute 商业化尝试历史</strong>— 了解为何20年数据积累迄今未成功变现</div>
+          </div>
+          <div class="check-item check-pri-low">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><strong>【低】FlyWire 数据开放协议与商业化限制条款</strong>— 判断数据壁垒是否真实</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 词汇表 ── -->
+    <section class="section" id="glossary">
+      <div class="section-header">
+        <div class="section-num" style="font-size:28px;min-width:56px;">附录</div>
+        <div class="section-title-wrap">
+          <div class="section-title">关键术语速查</div>
+          <div class="section-subtitle">理工科背景适用 · 含工程类比</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="glossary-grid">
+          <div class="gloss-item">
+            <div class="gloss-term">神经元（Neuron）</div>
+            <div class="gloss-def">大脑的基本计算单元，通过电信号（动作电位）传递信息</div>
+            <div class="gloss-analogy">≈ CPU 中的逻辑门</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">突触（Synapse）</div>
+            <div class="gloss-def">两神经元之间的连接点，信号通过化学递质传递</div>
+            <div class="gloss-analogy">≈ 电路中的导线节点（含信号衰减）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">连接组（Connectome）</div>
+            <div class="gloss-def">一个生物体神经系统中所有连接关系的完整图谱</div>
+            <div class="gloss-analogy">≈ 芯片的完整电路图（网表文件）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">多舱室模型</div>
+            <div class="gloss-def">将单个神经元细分为多个计算区域，精确模拟电学特性</div>
+            <div class="gloss-analogy">≈ 用分布参数而非集总参数建模电路</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">Hodgkin-Huxley 方程</div>
+            <div class="gloss-def">描述神经元膜电位变化的经典微分方程组（1952年诺贝尔奖）</div>
+            <div class="gloss-analogy">≈ 描述电容充放电过程的方程</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">全脑仿真（WBE）</div>
+            <div class="gloss-def">在计算机上运行整个大脑神经网络的完整仿真</div>
+            <div class="gloss-analogy">≈ 软件 SPICE 仿真整块芯片行为</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">具身仿真</div>
+            <div class="gloss-def">将大脑模型连接到虚拟身体和物理环境，形成感知-运动闭环</div>
+            <div class="gloss-analogy">≈ 让仿真 CPU 驱动虚拟机器人运动</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">MuJoCo</div>
+            <div class="gloss-def">常用物理引擎，仿真刚体力学和肌肉运动（Eon Systems 使用）</div>
+            <div class="gloss-analogy">≈ 游戏引擎中的物理模块（Unity PhysX）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">FlyWire</div>
+            <div class="gloss-def">普林斯顿+哈佛联合项目，提供完整果蝇连接组开放数据</div>
+            <div class="gloss-analogy">≈ 芯片行业的开放标准工艺库（PDK）</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">C. elegans（秀丽线虫）</div>
+            <div class="gloss-def">只有302个神经元的模式生物，1986年起神经系统完整绘制</div>
+            <div class="gloss-analogy">≈ 8位微处理器：简单到足以理解，复杂到足以演示原理</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">神经调质</div>
+            <div class="gloss-def">多巴胺、血清素等化学信号，调节神经网络整体状态</div>
+            <div class="gloss-analogy">≈ 电路中的电源电压/偏置电路</div>
+          </div>
+          <div class="gloss-item">
+            <div class="gloss-term">BAAI（智源）</div>
+            <div class="gloss-def">北京智源人工智能研究院，中国最重要的 AI 基础研究机构之一</div>
+            <div class="gloss-analogy">≈ 类比美国的 Allen Institute</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 总结卡 -->
+    <div class="summary-card">
+      <h2>结论</h2>
+      <p>这是一个真实的科学前沿方向，但目前不是投资的时机。</p>
+      <div class="summary-points">
+        <div class="summary-pt">
+          <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          技术路线真实可行，马雷团队在国际第一梯队
+        </div>
+        <div class="summary-pt">
+          <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          近期机会：科研SaaS平台、数字器官药物研发
+        </div>
+        <div class="summary-pt">
+          <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          无可直接投资的中国商业主体
+        </div>
+        <div class="summary-pt">
+          <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          大厂降维打击风险高，商业变现均需3-7年以上
+        </div>
+        <div class="summary-pt">
+          <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          正确姿势：建立信息优先权，列为5年跟踪标的
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>数字生命调研报告 · 2026年4月 · 信息来源：学术论文、公开新闻、行业报告</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+// ── 进度条 ──
+const bar = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  bar.style.width = pct + '%';
+});
+
+// ── 目录高亮 ──
+const sections = document.querySelectorAll('.section, .hero');
+const links    = document.querySelectorAll('.toc-link');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.toc-link[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-80px 0px -60% 0px' });
+sections.forEach(s => io.observe(s));
+
+// ── 章节淡入 ──
+const fadeIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      fadeIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.section').forEach((s, i) => {
+  s.style.transitionDelay = '0s';
+  fadeIO.observe(s);
+});
+
+// ── Hero 神经网络粒子动画 ──
+const canvas = document.getElementById('hero-canvas');
+const ctx    = canvas.getContext('2d');
+let W, H, pts;
+
+function resize() {
+  W = canvas.width  = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+  init();
+}
+
+function init() {
+  pts = Array.from({ length: 55 }, () => ({
+    x:  Math.random() * W,
+    y:  Math.random() * H,
+    vx: (Math.random() - .5) * .5,
+    vy: (Math.random() - .5) * .5,
+    r:  Math.random() * 1.5 + 1
+  }));
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+  });
+  // 连线
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      const d  = Math.sqrt(dx*dx + dy*dy);
+      if (d < 100) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0,196,160,${(1 - d/100) * .35})`;
+        ctx.lineWidth = .8;
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  // 点
+  pts.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,196,160,.7)';
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', resize);
+resize();
+draw();
+</script>
+</body>
+</html>
