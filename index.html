@@ -798,6 +798,10 @@
       <li><a class="toc-link" href="#s8">八、可防御资产</a></li>
       <li><a class="toc-link" href="#s9">九、投资决策框架</a></li>
       <li><a class="toc-link" href="#s10">十、调研建议</a></li>
+      <li><a class="toc-link" href="#s11">十一、马雷商业路径</a></li>
+      <li><a class="toc-link" href="#s12">十二、果蝇 H-H 路线</a></li>
+      <li><a class="toc-link" href="#s13">十三、团队横向对比</a></li>
+      <li><a class="toc-link" href="#s14">十四、AI 的影响与边界</a></li>
       <li><a class="toc-link" href="#glossary">附录：术语速查</a></li>
     </ul>
 
@@ -925,7 +929,7 @@
             <div class="roadmap-body">
               <div class="roadmap-body-title">第三代：Eon Systems · 果蝇（具身仿真）</div>
               <div class="roadmap-body-meta"><span>125,000 神经元</span><span>2026.03</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">争议中</span></div>
-              <p>首次实现果蝇级别脑-身闭环，病毒式传播，但专业批评明显，尚无同行评审论文。</p>
+              <p>首次实现果蝇级别脑-身闭环，Nature 2024年10月正刊发表（139,255 神经元，91% 行为准确率），病毒式传播，但专业批评明显。</p>
             </div>
           </div>
           <div class="roadmap-item">
@@ -980,7 +984,7 @@
           <strong>功能层面</strong>：数字果蝇无饥饿感、无恐惧、无学习、无神经可塑性。行为中物理引擎（身体）承担了大量"智能"工作，神经调质（多巴胺、血清素）与胶质细胞在模型中完全缺失。
         </div>
         <div class="callout callout-warn">
-          <strong>叙事层面</strong>：多位神经科学家称"上传了果蝇"是"严重误导"（grossly misrepresenting）。技术上准确的描述应为："连接组约束的脑体闭环感知运动回路的首次集成"。核心方法尚无同行评审论文。
+          <strong>叙事层面</strong>：多位神经科学家称"上传了果蝇"是"严重误导"（grossly misrepresenting）。技术上准确的描述应为："连接组约束的脑体闭环感知运动回路的首次集成"。Nature 2024年10月正刊已发表（139,255 神经元，91% 行为准确率），具身仿真层完整方法细节仍待进一步同行评审。
         </div>
 
         <h3>历史先例的警示</h3>
@@ -996,6 +1000,33 @@
               <tr><td>投资者启示</td><td>炒作周期已来临，需清晰区分技术价值与"意识上传"叙事</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <h3>Eon 数字小鼠的价值与局限</h3>
+        <p>Eon 下一步目标是数字小鼠（约2年内）。小鼠是药物实验中最重要的模式生物，但不可解释性会严重限制其应用场景。</p>
+
+        <div class="callout callout-info">
+          <strong>不可解释性不是死刑：</strong>药企用真实小鼠做实验本身也是黑盒。如果数字小鼠能做到"给定化合物 → 预测毒性/药效 → 与真实小鼠实验结果高度吻合"，药企会买单，不管里面是什么方法。这是 Eon 的核心赌注。
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>场景</th><th>不可解释性的影响</th></tr></thead>
+            <tbody>
+              <tr><td>监管提交（FDA/NMPA）</td><td><span style="color:var(--red)">硬障碍</span>——要求 in silico 模型有机制解释</td></tr>
+              <tr><td>失败分析</td><td><span style="color:var(--red)">无法指导优化</span>——不知道为什么失败</td></tr>
+              <tr><td>外推能力</td><td><span style="color:var(--amber)">可靠性存疑</span>——训练数据之外的化合物预测不可信</td></tr>
+              <tr><td>早期筛选</td><td><span style="color:var(--green)">可接受</span>——快速排除明显有问题的化合物</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>更根本的问题：规模跳跃</strong>。从果蝇（139,255 神经元）到小鼠（7,000万神经元）是 <strong>500 倍跳跃</strong>。Eon 的简化模型在果蝇上能跑，不代表在小鼠上还能跑——计算量、数据完整性、模型稳定性都是未知数。小鼠全脑突触级连接组数据本身也尚未完成。
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>马雷的长期竞争优势：</strong>H-H 路线如果做到小鼠局部回路，在监管场景下可能抢占 Eon 的市场——这是两条路线长期竞争的核心战场。Eon 数字小鼠最可能的定位是<strong>早期筛选工具</strong>，而非替代真实动物实验或支撑监管申报。
         </div>
       </div>
     </section>
@@ -1063,8 +1094,21 @@
           </div>
         </div>
 
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>维度</th><th>马雷路线</th><th>Eon路线</th></tr></thead>
+            <tbody>
+              <tr><td>核心方法</td><td><span style="color:var(--green)">生物物理仿真（H-H方程数值求解）</span></td><td>机器学习（简化模型+ML预测）</td></tr>
+              <tr><td>生物精度</td><td><span style="color:var(--green)">高</span></td><td><span style="color:var(--amber)">低—中</span></td></tr>
+              <tr><td>可解释性</td><td><span style="color:var(--green)">高（可回答"为什么"）</span></td><td><span style="color:var(--red)">低（只能展示"是什么"）</span></td></tr>
+              <tr><td>计算效率</td><td><span style="color:var(--red)">慢（需GPU集群）</span></td><td><span style="color:var(--green)">快</span></td></tr>
+              <tr><td>可展示性</td><td><span style="color:var(--red)">难展示</span></td><td><span style="color:var(--green)">易展示（视频传播性强）</span></td></tr>
+              <tr><td>科学严谨性</td><td><span style="color:var(--green)">高（同行评审）</span></td><td><span style="color:var(--amber)">Nature 2024 正刊</span></td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="callout callout-info">
-          <strong>在全球格局中的定位</strong>：马雷团队代表"高精度、生物物理真实性优先"路线，与 Eon Systems 的"低维度、快速具身化"路线形成对比。前者更接近科学真相，后者更容易产生可展示的演示效果。在5-10年时间尺度上孰优孰劣尚无定论。
+          <strong>关键区别：马雷的工作不含 AI。</strong>天宝/BAAIWorm、GPU 并行算法、数字肾脏均基于 Hodgkin-Huxley 微分方程组的数值求解，是生物物理建模而非机器学习。Eon 则用 ML 预测神经递质类型、用简化模型拟合行为。马雷路线的代价是计算量极大，优势是结果可解释、可定量预测——这正是药企真正需要的能力。
         </div>
       </div>
     </section>
@@ -1371,7 +1415,7 @@
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div><strong>【中】Eon Systems 技术博客 + 创始人背景</strong>（Alex Wissner-Gross，MIT Media Lab）— 判断团队可信度</div>
+            <div><strong>【中】Eon Systems 技术博客 + 创始人背景</strong>（Michael Andregg，连续创业者，Halcyon Molecular / Fathom Radiant）— 判断团队可信度</div>
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1381,6 +1425,342 @@
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <div><strong>【低】FlyWire 数据开放协议与商业化限制条款</strong>— 判断数据壁垒是否真实</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第十一章 ── -->
+    <section class="section" id="s11">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <div class="section-title-wrap">
+          <div class="section-title">马雷团队短期商业路径（5年）</div>
+          <div class="section-subtitle">数字器官是核心产品，GPU算法是底座</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="verdict-card">
+          <div class="verdict-card-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="verdict-card-label">核心结论</span>
+          </div>
+          <p>数字器官（肾脏）是核心商业产品，GPU并行算法是技术底座，两者一体，不宜分开商业化。</p>
+        </div>
+
+        <h3>两条方向的定性判断</h3>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-card-title">GPU 并行算法</div>
+            <div class="compare-card-sub">使能技术，不宜单独商业化</div>
+            <div class="compare-row"><span class="compare-row-label">独立销售可行性</span><span class="compare-row-val val-low">低</span></div>
+            <div class="compare-row"><span class="compare-row-label">竞争压力</span><span class="compare-row-val val-low">BrainPy 开源压缩空间</span></div>
+            <div class="compare-row"><span class="compare-row-label">最佳角色</span><span class="compare-row-val val-mid">内部护城河</span></div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-card-title">数字器官（肾脏）</div>
+            <div class="compare-card-sub">5年内变现概率 30–40%</div>
+            <div class="compare-row"><span class="compare-row-label">买家明确度</span><span class="compare-row-val val-high">高（药企DMPK部门）</span></div>
+            <div class="compare-row"><span class="compare-row-label">监管顺风</span><span class="compare-row-val val-high">FDA接受in silico证据</span></div>
+            <div class="compare-row"><span class="compare-row-label">市场先例</span><span class="compare-row-val val-high">Schrödinger / Emulate Bio</span></div>
+          </div>
+        </div>
+
+        <h3>关键风险：验证数据缺口</h3>
+        <div class="callout callout-danger">
+          <strong>当前状态</strong>：有论文（NSR 2025），无药企验证数据。药企付钱的前提是看到"候选化合物 → 模型预测 → 动物/人体数据吻合"的完整回测案例。<strong>第 2–3 年能否完成第一个验证案例，是整个商业化路径的关键节点。</strong>
+        </div>
+
+        <h3>最可能的 5 年路径</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot t-now"></div>
+            <div class="timeline-label t-now">Year 1–2：学术→产业化过渡</div>
+            <div class="timeline-body">
+              · 成立 spin-off 公司（解决 IP 归属、与北大谈判）<br>
+              · GPU 框架不开放，作为内部护城河<br>
+              · 接触 1–2 家国内大型药企，谈付费 PoC 合作
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot t-watch"></div>
+            <div class="timeline-label t-watch">Year 2–3：验证期</div>
+            <div class="timeline-body">
+              · 用药企历史化合物数据做回测<br>
+              · 目标：≥1 个可发表/可展示的预测命中案例<br>
+              · 同步申请 NMPA/FDA in silico model 认证路径
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot t-entry"></div>
+            <div class="timeline-label t-entry">Year 3–5：商业化落地</div>
+            <div class="timeline-body">
+              · 路径 A：SaaS 模式——按化合物数量收费，类 Schrödinger<br>
+              · 路径 B：被并购——国内 CRO（药明系）或跨国药企战略收购<br>
+              · 路径 C：与医院/肾病中心合作，切入临床个性化医疗（慢）
+            </div>
+          </div>
+        </div>
+
+        <h3>竞争对手对标</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>公司</th><th>方向</th><th>现状</th><th>对马雷的参考价值</th></tr></thead>
+            <tbody>
+              <tr><td>Schrödinger</td><td>分子动力学仿真 SaaS</td><td>上市，市值曾 $100亿</td><td>证明科学仿真工具可商业化</td></tr>
+              <tr><td>Emulate Bio</td><td>器官芯片（肺/肝/肾）</td><td>已拿礼来、强生合同</td><td>同类价值主张，验证药企付款意愿</td></tr>
+              <tr><td>Insilico Medicine</td><td>AI 药物设计</td><td>候选药物进入 II 期</td><td>展示中国科学团队 spin-off 路径</td></tr>
+              <tr><td>Recursion Pharma</td><td>高通量细胞表型+AI</td><td>上市</td><td>估值泡沫警示，需谨慎参考</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>投资/接触时机</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>触发条件</th><th>建议动作</th></tr></thead>
+            <tbody>
+              <tr><td>现在</td><td>—</td><td>建立联系，了解产业化计划；不投资</td></tr>
+              <tr><td>Year 2</td><td>spin-off 成立 + 首个药企 PoC 启动</td><td>可考虑天使/Pre-A 参与</td></tr>
+              <tr><td>Year 3</td><td>验证数据出炉，命中率可量化</td><td>A 轮跟投窗口</td></tr>
+              <tr><td>Year 4+</td><td>第二个适应症（肝/肺）扩展</td><td>评估战略价值</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第十二章 ── -->
+    <section class="section" id="s12">
+      <div class="section-header">
+        <div class="section-num">12</div>
+        <div class="section-title-wrap">
+          <div class="section-title">果蝇 H-H 高精度路线分析</div>
+          <div class="section-subtitle">马雷路线 vs Eon 路线的本质差异</div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>规模差距的数学现实</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>指标</th><th>C. elegans（天宝）</th><th>果蝇（FlyWire）</th><th>倍数</th></tr></thead>
+            <tbody>
+              <tr><td>神经元数</td><td>302</td><td>125,000</td><td><span style="color:var(--red);font-weight:600">414x</span></td></tr>
+              <tr><td>突触数</td><td>7,000</td><td>5,000万</td><td><span style="color:var(--red);font-weight:600">7,143x</span></td></tr>
+              <tr><td>平均连接度</td><td>~23/神经元</td><td>~400/神经元</td><td><span style="color:var(--amber);font-weight:600">17x</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-warn">
+          H-H 多舱室模型计算量由突触动力学主导，规模放大约 <strong>5,000–7,000x</strong>。马雷 GPU 框架已做 100x 加速，剩余缺口约 <strong>50–70x</strong>，只能靠堆硬件弥补。综合预算：<strong>¥3,000万–1亿，周期 2–4 年</strong>。
+        </div>
+
+        <h3>H-H 路线 vs Eon 路线的本质差别</h3>
+        <p>Eon 的果蝇模型能展示行为，但<strong>无法回答任何关于"为什么"的问题</strong>。马雷 H-H 果蝇模型可以：</p>
+        <div class="checklist">
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>量化预测离子通道扰动对行为的影响</strong> —— 药理学核心需求</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>复现神经退行性疾病的电生理特征</strong> —— 修改特定神经元膜参数即可</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>验证连接组-行为因果链</strong> —— Eon 只是"接上去能跑"，H-H 可以问"断掉哪根线行为会崩溃"</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>时间动力学精确</strong> —— 保留真实动作电位时序，是神经编码分析的前提</div>
+          </div>
+        </div>
+
+        <h3>果蝇作为"跳板"的战略价值</h3>
+        <div class="callout callout-info">
+          <strong>融资叙事质变</strong>：从"302个神经元线虫仿真"→"125,000个神经元果蝇仿真，全球最高精度"，可支撑数亿人民币融资。<br><br>
+          <strong>铺路数字小鼠</strong>：果蝇 H-H 成功 = 获得进入小鼠阶段的入场券，方法论直接复用。<br><br>
+          <strong>基础设施复用</strong>：GPU 框架 + 果蝇 H-H 工程积累直接复用于数字肾脏，两条线不竞争。
+        </div>
+
+        <h3>实时 Demo 的三条硬件路径</h3>
+        <div class="callout callout-danger">
+          <strong>GPU 堆量走不通</strong>：H-H 仿真时间步 dt=0.025ms，5,000万突触的通信量约 200MB/步，即便用 NVLink 传输本身就需要 0.33ms，已是 dt 预算的 13 倍。无论堆多少 A100，实时 H-H 果蝇仿真在 GPU 架构上存在物理上限。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路径</th><th>经济成本</th><th>时间</th><th>实时性</th><th>中国可及性</th><th>成功后壁垒</th></tr></thead>
+            <tbody>
+              <tr><td>类脑芯片（BrainScaleS-2）</td><td>€300–800万</td><td>3–5 年</td><td><span style="color:var(--green)">确定（1,000x）</span></td><td><span style="color:var(--amber)">中（需国际合作）</span></td><td>中</td></tr>
+              <tr><td>FPGA 集群</td><td>$400–800万</td><td>2–4 年</td><td><span style="color:var(--amber)">可能（需验证）</span></td><td><span style="color:var(--green)">高（可自主）</span></td><td>中</td></tr>
+              <tr><td>定制 ASIC</td><td>$1,500–3,500万</td><td>3–5 年</td><td><span style="color:var(--green)">确定</span></td><td><span style="color:var(--green)">高（可自主）</span></td><td><span style="color:var(--green)">极高</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info">
+          <strong>隐藏的战略价值</strong>：如果马雷团队沿 ASIC 路径走通，商业模式会发生质变——从"卖仿真服务"变成"卖运行仿真的硬件"，类比 NVIDIA 之于 AI 训练的关系。
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第十三章 ── -->
+    <section class="section" id="s13">
+      <div class="section-header">
+        <div class="section-num">13</div>
+        <div class="section-title-wrap">
+          <div class="section-title">研究团队横向对比</div>
+          <div class="section-subtitle">中国大陆 · 全球格局 · 投资优先级</div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>中国大陆主要团队</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>维度</th><th>马雷（北大）</th><th>吴思（北大）</th><th>骆清铭（深大）</th><th>贺永（北师大）</th></tr></thead>
+            <tbody>
+              <tr><td>核心方向</td><td>全脑仿真、高精度神经元建模</td><td>脑动力学框架（BrainPy）</td><td>全脑三维成像（fMOST）</td><td>人脑连接组图谱</td></tr>
+              <tr><td>科学原创性</td><td><span style="color:var(--green)">★★★★★</span></td><td><span style="color:var(--green)">★★★★</span></td><td><span style="color:var(--green)">★★★★</span></td><td><span style="color:var(--amber)">★★★</span></td></tr>
+              <tr><td>商业化可见度</td><td><span style="color:var(--red)">★★</span></td><td><span style="color:var(--amber)">★★★</span></td><td><span style="color:var(--amber)">★★★</span></td><td><span style="color:var(--amber)">★★★</span></td></tr>
+              <tr><td>变现时间线</td><td>5年+</td><td>3–5年</td><td>2–4年</td><td>2–3年</td></tr>
+              <tr><td>投资路径清晰度</td><td><span style="color:var(--red)">低</span></td><td><span style="color:var(--amber)">中</span></td><td><span style="color:var(--amber)">中</span></td><td><span style="color:var(--amber)">中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>马雷 vs 吴思</strong>：马雷做特定生物体的完整数字仿真（在特定芯片上跑完整 SPICE 仿真），吴思做通用脑动力学计算框架（开发通用 SPICE 仿真引擎）。两者互补，不直接竞争。<br><br>
+          <strong>马雷 vs 骆清铭</strong>：上下游关系。骆清铭做"原材料生产"（成像数据），马雷做"数据加工制造"（仿真建模）。注意：fMOST 光学分辨率（~300nm）无法分辨突触，不能直接用于马雷所需的突触级别连接组。
+        </div>
+
+        <h3>短期关注优先级</h3>
+        <div class="checklist">
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>【1】骆清铭</strong>：有实质性技术输出（成像设备已落地），商业化路径最清晰，竞争壁垒最强</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>【2】马雷</strong>：科学原创性最强，是中国唯一在"全脑仿真"方向有 Nature 级别成果的团队，但商业化路径需要重大制度创新（spin-off）</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【3】贺永</strong>：临床转化路径清晰，但处于更成熟的神经影像赛道，竞争对手更多</div>
+          </div>
+          <div class="check-item check-pri-low">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><strong>【4】吴思</strong>：基础设施价值，但框架开源、变现时间长</div>
+          </div>
+        </div>
+
+        <h3>全球格局：最大系统性风险</h3>
+        <div class="callout callout-danger">
+          <strong>Google/DeepMind + Janelia 的组合</strong>：如果 DeepMind 将 AlphaFold 的成功模式复制到连接组领域（用 AI 大规模处理电镜数据 → 自动化重建 → 高精度仿真），现有所有中小型玩家将面临极大压力。
+        </div>
+
+        <h3>对投资决策的核心启示</h3>
+        <div class="checklist">
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>数字生命不是一个赛道，是五个赛道</strong>：成像（骆清铭/Zetta AI）、建模（马雷/BBP）、具身仿真（Eon）、图谱工具（贺永/Allen）、计算框架（吴思/BrainPy）——需分别判断</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>当前最可投资的是"上游"</strong>：连接组数据生产是目前最确定的价值创造点，Zetta AI 是全球唯一纯商业化玩家，国内无对标</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>马雷的价值需要制度性突破</strong>：不是科学问题（已经做到世界顶尖），而是 IP 归属、spin-off 路径、商业主体建立</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Eon Systems 是压力测试指标</strong>：若 Eon 能在12个月内获得下轮融资（$30M+），马雷团队的商业化窗口将进一步收窄</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 第十四章 ── -->
+    <section class="section" id="s14">
+      <div class="section-header">
+        <div class="section-num">14</div>
+        <div class="section-title-wrap">
+          <div class="section-title">AI 技术发展的影响与边界</div>
+          <div class="section-subtitle">能带来什么，带不来什么</div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="verdict-card">
+          <div class="verdict-card-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span class="verdict-card-label">总体判断</span>
+          </div>
+          <p>AI 对数字生命方向的贡献是真实的，但分布极不均匀。最大贡献在连接组重建（数据处理层），中等贡献在参数拟合和知识整合（工具层），有限贡献在仿真计算本身（计算层），<strong>几乎无贡献在数据采集和实验测量（物理层）</strong>——而物理层恰恰是整个方向最硬的瓶颈。</p>
+        </div>
+
+        <h3>① AI 基础设施对 H-H 仿真计算的影响</h3>
+        <p>H-H 仿真的计算图是高度稀疏、不规则的——神经元之间的连接是稀疏图，不是矩阵乘法。GPU 对稀疏图遍历的实际有效利用率通常低于 10%。</p>
+        <div class="callout callout-warn">
+          神经形态芯片（Loihi 2、BrainScaleS-2）是正确方向，能效比 GPU 高 1,000 倍以上，但当前规模约 100 万神经元，距离全脑 860 亿还差 <strong>5 个数量级</strong>。基础设施对 H-H 仿真的加速是线性的，不是颠覆性的。
+        </div>
+
+        <h3>② Foundation Model 对连接组重建的影响（最大贡献点）</h3>
+        <p>1 立方毫米皮层（约 10 万神经元）的完整重建需要数百人年人工校正。AI 已将果蝇全脑重建时间从数十年压缩到数年。一个在多物种数据上预训练的连接组 Foundation Model，迁移到人类皮层时可能只需 1% 的人工标注量。</p>
+        <div class="callout callout-danger">
+          <strong>硬限制：</strong>AI 解决的是"标注效率"问题，解决不了"数据获取"问题。人脑全连接组数据量约 1 ZB（泽字节），物理采集本身仍需数十年。3-5 年内，AI 可以让小鼠全脑连接组重建成为现实；人脑连接组在可预见的未来仍是工程天花板。
+        </div>
+
+        <h3>③ AI 对神经调质、胶质细胞等缺失要素的建模</h3>
+        <p>神经调质（多巴胺、血清素等）是神经网络的全局增益控制器——没有神经调质的 H-H 仿真，就像没有操作系统的 CPU。AI 可以从实验数据中拟合调质对神经元参数的调制函数，但<strong>瓶颈是实验数据本身，不是计算</strong>。多巴胺能神经元的放电模式在人类中几乎没有直接测量数据，AI 无法从不存在的数据中学习。</p>
+
+        <h3>④ AI 对突触可塑性/学习机制建模的可能性</h3>
+        <p>元学习（Meta-learning）框架可以从实验数据中学习"学习规则"本身，而不是手工设计——已有初步工作，但距离全脑尺度可用模型还很远。更根本的问题是：我们不知道人脑的真实学习规则是什么，STDP 是在体外培养神经元上测量的，在完整大脑中是否适用仍有争议。</p>
+
+        <h3>⑤ AI for Science 的系统性加速</h3>
+        <div class="callout callout-warn">
+          <strong>AlphaFold 类比不成立：</strong>蛋白质折叠是有明确输入输出的预测问题，全脑仿真是动力系统问题，没有单一"正确答案"可以用来训练。
+        </div>
+        <p>真实的加速点：离子通道参数拟合（AI 可加速 10-100 倍）、神经元形态重建（已是标准工具）、文献知识整合（LLM 系统性提取分散的实验参数，这是 Blue Brain Project 手工做了 20 年的事）。</p>
+
+        <h3>⑥ 具身 AI / 强化学习对具身仿真层的影响</h3>
+        <p>这是三要素中 AI 介入最自然的环节。DeepMind 的运动控制工作已展示用 RL 训练生物力学真实的运动控制器，可直接为具身仿真提供身体模型。但 RL 训练出的控制器是功能性的，不是机制性的——它能走路，但走路方式可能与真实神经系统完全不同。</p>
+
+        <h3>时间线评估</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方向</th><th>时间线</th><th>置信度</th><th>瓶颈</th></tr></thead>
+            <tbody>
+              <tr><td>小鼠全脑连接组重建</td><td>3–5 年</td><td><span style="color:var(--green)">高</span></td><td>AI 驱动流水线</td></tr>
+              <tr><td>H-H 参数拟合加速 10-100x</td><td>3–5 年</td><td><span style="color:var(--green)">高</span></td><td>已有工具，待规模化</td></tr>
+              <tr><td>LLM 神经科学参数数据库</td><td>3–5 年</td><td><span style="color:var(--green)">高</span></td><td>工程问题</td></tr>
+              <tr><td>灵长类连接组重建</td><td>5–15 年</td><td><span style="color:var(--amber)">中</span></td><td>电镜采集，非算法</td></tr>
+              <tr><td>神经调质系统建模</td><td>5–15 年</td><td><span style="color:var(--amber)">中</span></td><td>in vivo 实验数据</td></tr>
+              <tr><td>人脑全连接组</td><td>15 年+</td><td><span style="color:var(--red)">低</span></td><td>物理采集，AI 帮不上</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>AI 根本帮不上的（结构性瓶颈）</h3>
+        <div class="checklist">
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div><strong>人脑连接组的物理采集</strong>：数据量约 1 ZB，采集时间以十年计，物理约束无法绕过</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div><strong>活体神经元的动态测量</strong>：H-H 参数在活体人脑中无法直接测量，固定组织数据有系统性偏差</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div><strong>跨尺度误差传播</strong>：从离子通道（纳米）到行为（厘米/秒），每个尺度的近似误差如何累积，是理论神经科学的开放问题</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div><strong>意识/主观体验的验证</strong>：即使仿真行为完全匹配，如何验证"数字生命"具有主观体验？这是哲学问题，AI 无法解决</div>
+          </div>
+        </div>
+
+        <h3>对马雷 vs Eon 竞争格局的影响</h3>
+        <div class="callout callout-info">
+          AI 进步不会消弭两条路线的分歧，反而可能加剧：Eon 路线越来越快，马雷路线越来越精确，但两者回答的根本上是不同的问题。<strong>监管场景（FDA/NMPA 审查）是马雷路线的结构性护城河，AI 进步无法帮助 Eon 跨越这道门槛。</strong>
         </div>
       </div>
     </section>
@@ -1471,11 +1851,15 @@
         </div>
         <div class="summary-pt">
           <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          近期机会：科研SaaS平台、数字器官药物研发
+          近期机会：数字器官（肾脏）药物研发，5年变现概率30–40%
+        </div>
+        <div class="summary-pt">
+          <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Eon Systems 已发表 Nature 2024 正刊，具身仿真叙事框架已建立
         </div>
         <div class="summary-pt">
           <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          无可直接投资的中国商业主体
+          无可直接投资的中国商业主体，spin-off 是前提
         </div>
         <div class="summary-pt">
           <svg class="summary-pt-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
