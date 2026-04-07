@@ -894,6 +894,9 @@
         <div class="callout callout-info">
           <strong>三要素的逻辑关系</strong>：连接组 → 仿真模型 → 具身验证，缺少任何一环都无法称为完整的"数字生命"。
         </div>
+        <div class="callout callout-danger">
+          <strong>⚠ 整个方向的根本未证假设</strong>：<strong>"连接组 → 行为"这条因果链，在任何生物体中都尚未被完整证立。</strong> C. elegans 的302个神经元连接组自1986年起已知，四十年后仍无法仅凭连接组完整预测其所有行为。连接组是必要条件，不是充分条件——神经调质、突触可塑性、胶质细胞均不在连接组中，却对行为至关重要。在这个假设被证立之前，所有"数字生命"的行为演示都只能被视为<strong>特定条件下的工程演示，而非神经科学证明</strong>。
+        </div>
       </div>
     </section>
 
@@ -920,16 +923,16 @@
             <div class="roadmap-dot done">✓</div>
             <div class="roadmap-body">
               <div class="roadmap-body-title">第二代：BAAIWorm / 天宝 · 线虫（高精度）</div>
-              <div class="roadmap-body-meta"><span>302 神经元</span><span>2024.12</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">Nature 封面</span></div>
-              <p>马雷团队（北大/智源），多舱室神经元模型，精度比 OpenWorm 高10-100倍，首次实现完整闭环行为。</p>
+              <div class="roadmap-body-meta"><span>302 神经元</span><span>2024.12</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">Nature CS 封面</span></div>
+              <p>马雷团队（北大/智源），<strong>多舱室 Hodgkin-Huxley 模型</strong>，从方法论上超越 OpenWorm（I&F → 多舱室H-H，质的提升），首次实现完整感知-神经-运动闭环。</p>
             </div>
           </div>
           <div class="roadmap-item">
             <div class="roadmap-dot current">★</div>
             <div class="roadmap-body">
               <div class="roadmap-body-title">第三代：Eon Systems · 果蝇（具身仿真）</div>
-              <div class="roadmap-body-meta"><span>125,000 神经元</span><span>2026.03</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">争议中</span></div>
-              <p>首次实现果蝇级别脑-身闭环，Nature 2024年10月正刊发表（139,255 神经元，91% 行为准确率），病毒式传播，但专业批评明显。</p>
+              <div class="roadmap-body-meta"><span>~139,255 神经元（FlyWire）</span><span>2026.03</span><span class="tag tag-amber" style="font-size:11px;padding:1px 8px;">争议中</span></div>
+              <p>首次实现果蝇级别脑-身闭环，Nature 2024年10月正刊发表（Shiu et al., Nature 634, 210-219）。使用 <strong>LIF 简化模型</strong>（非H-H），91-95% 行为准确率为具身系统整体指标，无消融实验支持。病毒式传播，专业批评明显。</p>
             </div>
           </div>
           <div class="roadmap-item">
@@ -937,7 +940,7 @@
             <div class="roadmap-body">
               <div class="roadmap-body-title">第四代（目标）：小鼠全脑仿真</div>
               <div class="roadmap-body-meta"><span>7,000万 神经元</span><span>~2028</span><span style="color:var(--muted);font-size:12px;">Eon 计划</span></div>
-              <p>从果蝇到小鼠神经元增加<strong>560倍</strong>，突触复杂度超线性增长。技术路线未验证。</p>
+              <p>从果蝇到小鼠神经元增加<strong>500倍</strong>，突触密度从~358增至~1,000/神经元，H-H计算量超线性增长。小鼠全脑连接组目前<strong>仅完成约0.2%</strong>，技术路线完全未验证。</p>
             </div>
           </div>
           <div class="roadmap-item">
@@ -951,6 +954,17 @@
         </div>
         <div class="callout callout-danger">
           <strong>⚠ 重要警示</strong>：路线图看似线性，实为指数跳跃。每一步都可能是需要全新理论突破的独立难题，不能视为"更多时间+更快计算机"就能解决。
+        </div>
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead><tr><th>生物</th><th>神经元数</th><th>突触总数</th><th>突触/神经元</th><th>H-H计算量（相对）</th></tr></thead>
+            <tbody>
+              <tr><td>C. elegans</td><td>302</td><td>~7,000</td><td>~23</td><td>基准</td></tr>
+              <tr><td>果蝇</td><td>~139,255</td><td>~5,000万</td><td>~358</td><td><strong>~7,000x</strong></td></tr>
+              <tr><td>小鼠</td><td>7,000万</td><td>~70万亿</td><td>~1,000</td><td><strong>~500-1,000x（相对果蝇）</strong></td></tr>
+              <tr><td>人脑</td><td>860亿</td><td>~100万亿</td><td>~1,200（皮层可达6万）</td><td>数量级不可估</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -970,25 +984,29 @@
 
         <h3>技术成果（客观层面）</h3>
         <ul>
-          <li>基于 FlyWire 开放连接组（125,000 神经元 + 5,000万突触）构建神经网络模型</li>
-          <li>结合机器学习预测每个神经元的神经递质类型（兴奋/抑制）</li>
+          <li>基于 FlyWire 开放连接组（~139,255 神经元 + 5,000万突触）构建神经网络模型</li>
+          <li>使用<strong>泄漏积分发放（LIF）简化神经元模型</strong>（非Hodgkin-Huxley），结合ML预测神经递质类型</li>
           <li>将大脑模型连接到 MuJoCo 物理引擎中的虚拟果蝇身体</li>
-          <li>首次演示了连接组约束下的多种行为</li>
+          <li>首次演示了连接组约束下的多种行为（行走、清洁、觅食）</li>
+          <li>论文：Shiu et al., <em>Nature</em> 634, 210-219 (Oct 2, 2024)</li>
         </ul>
 
         <h3>专业批评（有据可查）</h3>
         <div class="callout callout-danger">
-          <strong>方法论层面</strong>：神经元静息态为 0 Hz，靠人工"电击"触发行为，而非完整感知驱动。关键运动神经元在扫描数据中存在缺失，模型不完整。
+          <strong>方法论层面</strong>：神经元静息态为 0 Hz，靠人工"电击"特定神经元触发行为，而非完整感知输入驱动。关键运动神经元在扫描数据中存在缺失，模型不完整。
         </div>
         <div class="callout callout-danger">
-          <strong>功能层面</strong>：数字果蝇无饥饿感、无恐惧、无学习、无神经可塑性。行为中物理引擎（身体）承担了大量"智能"工作，神经调质（多巴胺、血清素）与胶质细胞在模型中完全缺失。
+          <strong>身体 vs. 大脑的贡献问题（核心争议）</strong>：MuJoCo 物理引擎的阻尼稳定、惯性恢复、重力补偿在随机激活下已能产生类行走模式。研究表明简单具身系统中物理形态可承担50-70%的"表观智能"。目前<strong>没有消融实验（ablation study）</strong>量化神经网络对行为的独立贡献，91-95%的行为准确率应被视为"具身系统整体准确率"，而非"神经网络准确率"。
+        </div>
+        <div class="callout callout-danger">
+          <strong>功能层面</strong>：数字果蝇无饥饿感、无恐惧、无学习、无神经可塑性。神经调质（多巴胺、血清素）与胶质细胞在模型中完全缺失——LIF 简化模型无法定量预测离子通道级别的药理效应。
         </div>
         <div class="callout callout-warn">
-          <strong>叙事层面</strong>：多位神经科学家称"上传了果蝇"是"严重误导"（grossly misrepresenting）。技术上准确的描述应为："连接组约束的脑体闭环感知运动回路的首次集成"。Nature 2024年10月正刊已发表（139,255 神经元，91% 行为准确率），具身仿真层完整方法细节仍待进一步同行评审。
+          <strong>叙事层面</strong>：多位神经科学家称"上传了果蝇"是"严重误导"（grossly misrepresenting）。技术上准确的描述应为："连接组约束的脑体闭环感知运动回路的首次集成演示"。具身仿真层完整方法细节仍待进一步同行评审。
         </div>
 
-        <h3>历史先例的警示</h3>
-        <p>欧盟"人脑计划"（HBP，2013-2023）以类似叙事启动，获10亿欧元资金，<strong>750名神经科学家联署公开信批评</strong>，2023年结束时未能仿真完整人脑。</p>
+        <h3>历史先例的正确理解</h3>
+        <p>欧盟"人脑计划"（HBP，2013-2023）以类似叙事启动，获€12亿资金，<strong>750名神经科学家联署公开信批评</strong>，2023年结束时未能仿真完整人脑。但<strong>HBP的失败根本原因是管理问题</strong>（目标漫散、治理混乱、过度承诺），而非证明WBE不可行。正确的教训是：超大型项目+模糊目标+过度叙事是高风险组合——Eon的媒体策略正在重蹈这个覆辙。</p>
 
         <h3>综合判断</h3>
         <div class="table-wrap">
@@ -1065,7 +1083,7 @@
             <div class="paper-body">
               <div class="paper-title">天宝 / BAAIWorm — 全整合秀丽线虫模型</div>
               <div class="paper-journal">Nature Computational Science · 2024年12月 · 封面文章</div>
-              <div class="paper-desc">全球精度最高的线虫整合仿真模型。302个神经元用多舱室模型表示（类比：分布参数而非集总参数建模），96个肌肉细胞耦合液态流体动力学。首次实现完整感知-神经-运动闭环（食物浓度梯度 → 锯齿形趋食运动）。比 OpenWorm 精度高10-100倍。</div>
+              <div class="paper-desc">全球精度最高的线虫整合仿真模型。302个神经元用多舱室H-H模型表示（类比：分布参数而非集总参数建模），96个肌肉细胞耦合液态流体动力学。首次实现完整感知-神经-运动闭环（食物浓度梯度 → 锯齿形趋食运动）。相比 OpenWorm（简化I&F模型），BAAIWorm 是方法论上的质的提升（多舱室H-H含活性电压门控通道），而非可精确量化的"精度倍数"。注：H-H模型本身仍是简化——真实神经元有100+种离子通道，H-H通常只包含4-10种。</div>
             </div>
           </div>
           <div class="paper-card">
@@ -1098,12 +1116,14 @@
           <table>
             <thead><tr><th>维度</th><th>马雷路线</th><th>Eon路线</th></tr></thead>
             <tbody>
+              <tr><td>神经元模型</td><td><span style="color:var(--green)">多舱室H-H（含活性通道）</span></td><td><span style="color:var(--red)">LIF 简化模型</span></td></tr>
               <tr><td>核心方法</td><td><span style="color:var(--green)">生物物理仿真（H-H方程数值求解）</span></td><td>机器学习（简化模型+ML预测）</td></tr>
-              <tr><td>生物精度</td><td><span style="color:var(--green)">高</span></td><td><span style="color:var(--amber)">低—中</span></td></tr>
+              <tr><td>生物精度</td><td><span style="color:var(--green)">高</span></td><td><span style="color:var(--amber)">低</span></td></tr>
               <tr><td>可解释性</td><td><span style="color:var(--green)">高（可回答"为什么"）</span></td><td><span style="color:var(--red)">低（只能展示"是什么"）</span></td></tr>
+              <tr><td>药理预测能力</td><td><span style="color:var(--green)">有（离子通道级别）</span></td><td><span style="color:var(--red)">无（LIF无法预测机制）</span></td></tr>
               <tr><td>计算效率</td><td><span style="color:var(--red)">慢（需GPU集群）</span></td><td><span style="color:var(--green)">快</span></td></tr>
               <tr><td>可展示性</td><td><span style="color:var(--red)">难展示</span></td><td><span style="color:var(--green)">易展示（视频传播性强）</span></td></tr>
-              <tr><td>科学严谨性</td><td><span style="color:var(--green)">高（同行评审）</span></td><td><span style="color:var(--amber)">Nature 2024 正刊</span></td></tr>
+              <tr><td>科学严谨性</td><td><span style="color:var(--green)">高（同行评审）</span></td><td><span style="color:var(--amber)">Nature 2024 正刊（具身层仍待评审）</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1123,75 +1143,119 @@
         </div>
       </div>
       <div class="content">
+        <div class="callout callout-info">
+          <strong>产业链结构</strong>：上游（连接组数据）→ 中游（建模/仿真）→ 应用层（药企/科研/BCI）<br>
+          Zetta AI / FlyWire / 骆清铭 → 马雷（H-H高精度）/ Eon Systems（LIF具身）→ 药企/科研机构
+        </div>
+
+        <h3>国际竞争格局</h3>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>机构</th><th>国家</th><th>性质</th><th>代表成果</th><th>商业化</th>
-              </tr>
+              <tr><th>机构</th><th>产业链位置</th><th>代表成果</th><th>商业化状态</th><th>主要风险</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>Eon Systems</td>
-                <td><span class="badge badge-us">美国</span></td>
-                <td><span class="badge badge-com">初创</span></td>
-                <td>数字果蝇（2026.03）</td>
-                <td>早期，投资方待核实（疑为 Reified/Untapped Ventures/PL Capital；K1 Investment 系同名医疗软件公司，原记录有误）</td>
+                <td><strong>Eon Systems</strong><br><span class="badge badge-us">美国</span> <span class="badge badge-com">初创·PBC</span></td>
+                <td>中游·具身仿真</td>
+                <td>Nature 2024正刊（LIF+MuJoCo）；2026.03多行为果蝇演示</td>
+                <td>种子轮（投资方待核实）；无药企付费合同</td>
+                <td>LIF无法支撑药理预测；数字小鼠路线不确定；鼠脑连接组仅0.2%</td>
               </tr>
               <tr>
-                <td>马雷课题组 / BAAI</td>
-                <td><span class="badge badge-cn">中国</span></td>
-                <td><span class="badge badge-acad">学术+国家</span></td>
-                <td>天宝/BAAIWorm，数字肾脏</td>
-                <td>技术储备阶段</td>
+                <td><strong>Zetta AI</strong><br><span class="badge badge-us">美国</span> <span class="badge badge-com">商业</span></td>
+                <td>上游·连接组重建</td>
+                <td>MICrONS Nature 2025（5亿突触，1.6PB）；CAVE平台；RoboEM</td>
+                <td>$8M种子（Khosla 2023）；<span style="color:var(--red)">A轮28个月未公开</span>；NIH/SBIR资助</td>
+                <td>A轮缺失危险信号；CAVE可能开源；团队仅~6人</td>
               </tr>
               <tr>
-                <td>FlyWire（普林斯顿+哈佛）</td>
-                <td><span class="badge badge-us">美国</span></td>
-                <td><span class="badge badge-acad">学术</span></td>
-                <td>完整果蝇连接组数据</td>
+                <td><strong>FlyWire</strong>（普林斯顿+哈佛）<br><span class="badge badge-us">美国</span> <span class="badge badge-acad">学术</span></td>
+                <td>上游·数据</td>
+                <td>果蝇全脑连接组~139,255神经元</td>
                 <td>开放数据，非商业</td>
+                <td>Eon/马雷均依赖其数据，无壁垒</td>
               </tr>
               <tr>
-                <td>Allen Brain Institute</td>
-                <td><span class="badge badge-us">美国</span></td>
-                <td><span class="badge badge-acad">非营利</span></td>
-                <td>20年脑图谱积累</td>
-                <td>开放数据，无商业化</td>
+                <td><strong>Allen Brain Institute</strong><br><span class="badge badge-us">美国</span> <span class="badge badge-acad">非营利</span></td>
+                <td>数据+图谱</td>
+                <td>20年脑图谱积累；2024年Brain Knowledge Platform</td>
+                <td>开放数据</td>
+                <td><span style="color:var(--red)">潜在"免费竞争者"</span>：若开源数字小鼠模型，商业市场直接被摧毁</td>
               </tr>
               <tr>
-                <td>Omniscient Neurotechnology</td>
-                <td><span class="badge badge-au">澳大利亚</span></td>
-                <td><span class="badge badge-com">商业</span></td>
-                <td>FDA 认证 Quicktome</td>
+                <td><strong>Google DeepMind / Janelia</strong><br><span class="badge badge-us">美国</span> <span class="badge badge-acad">大厂+学术</span></td>
+                <td>全链</td>
+                <td>H01人脑皮层连接组；<strong>2025年发表果蝇RL仿真论文</strong></td>
+                <td>科研，暂未商业化</td>
+                <td><span style="color:var(--red)">全局性外部风险</span>：若系统性投入，所有中小玩家面临灭顶压力</td>
+              </tr>
+              <tr>
+                <td><strong>BBP/EBRAINS</strong>（EPFL）<br><span class="badge badge-intl">欧洲</span> <span class="badge badge-acad">学术+政府</span></td>
+                <td>中游·建模</td>
+                <td>Blue Brain Project后继，获EU资金</td>
+                <td>学术+政府资助</td>
+                <td>长期竞争者，商业化能力弱</td>
+              </tr>
+              <tr>
+                <td><strong>Omniscient Neurotechnology</strong><br><span class="badge badge-au">澳大利亚</span> <span class="badge badge-com">商业</span></td>
+                <td>应用层·临床</td>
+                <td>FDA认证Quicktome（临床脑图谱）</td>
                 <td>成熟，Series D $36M</td>
-              </tr>
-              <tr>
-                <td>Zetta AI</td>
-                <td><span class="badge badge-us">美国</span></td>
-                <td><span class="badge badge-com">商业</span></td>
-                <td>连接组重建工业化工具；MICrONS 2025年4月 Nature（5亿突触，1.6PB）</td>
-                <td>种子轮 $8M（Khosla Ventures，2023）；A 轮未公开；NIH/SBIR 资助</td>
-              </tr>
-              <tr>
-                <td>Google DeepMind / Janelia</td>
-                <td><span class="badge badge-us">美国</span></td>
-                <td><span class="badge badge-acad">大厂+学术</span></td>
-                <td>H01 人脑皮层连接组；2025年发表果蝇神经通路 RL 仿真论文（直接竞争 Eon 叙事空间）</td>
-                <td>科研，暂未商业化；潜在降维打击风险</td>
-              </tr>
-              <tr>
-                <td>OpenWorm</td>
-                <td><span class="badge badge-intl">开源</span></td>
-                <td><span class="badge badge-acad">非营利</span></td>
-                <td>C. elegans 开源仿真</td>
-                <td>无</td>
+                <td>不同产业链层次，参考意义有限</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <h3>国内竞争格局</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>机构</th><th>产业链位置</th><th>核心方向</th><th>代表成果</th><th>商业化状态</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>马雷（北大/BAAI）</strong></td>
+                <td>中游·高精度仿真</td>
+                <td>BAAIWorm/天宝、数字肾脏</td>
+                <td>Nature CS 2024封面、NSR 2025</td>
+                <td>无商业主体，技术储备</td>
+              </tr>
+              <tr>
+                <td><strong>吴思（北大）</strong></td>
+                <td>工具层·计算框架</td>
+                <td>BrainPy（通用神经动力学框架）</td>
+                <td>Nature CS 2023</td>
+                <td>开源，暂无商业化</td>
+              </tr>
+              <tr>
+                <td><strong>骆清铭（深大）</strong></td>
+                <td>上游·光学成像</td>
+                <td>fMOST全脑光学成像</td>
+                <td>Cell级别论文</td>
+                <td>技术应用阶段</td>
+              </tr>
+              <tr>
+                <td><strong>贺永（北师大）</strong></td>
+                <td>数据+图谱</td>
+                <td>人脑连接组图谱</td>
+                <td>Human Brainnetome Atlas</td>
+                <td>工具商业化中</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="callout callout-warn">
-          <strong>⚠ 大厂风险</strong>：Allen Brain Institute 拥有20年数据积累，Google/Janelia 拥有无限算力，Zetta AI 在连接组重建工具链上已有工业化能力。一旦这个方向被大厂认定为战略方向，小团队护城河极为薄弱。
+          <strong>⚠ 全局性外部威胁：DeepMind</strong><br>
+          DeepMind 2025年已发表果蝇神经通路RL仿真论文，直接进入Eon的叙事赛道。若DeepMind系统性投入（参考AlphaFold模式），可能发布开源小鼠级别仿真 → Eon叙事崩塌，Zetta定价权丧失。<strong>对全赛道所有玩家的概率下调：20-30%</strong>。这是"概率不高但影响巨大"的尾部风险。
+        </div>
+        <div class="callout callout-warn">
+          <strong>⚠ Allen Institute开源风险</strong>：若Allen开源数字小鼠模型，直接成为"免费竞争者"，消灭商业市场。概率评估：15-20%（5年内）。
+        </div>
+        <div class="callout callout-info">
+          <strong>国内最大机会："国内版Zetta AI"</strong>——连接组数据重建工业化，目前国内无对标商业主体。上游数据需求确定性高，不依赖连接组→行为因果链假设，是当前最可行的入场方向。
         </div>
       </div>
     </section>
@@ -1213,32 +1277,44 @@
           <li><strong>神经形态计算验证平台</strong>：数字大脑是验证类脑芯片的终极 benchmark。神经形态计算市场预计2030年达68亿美元。浙大 Darwin3、英特尔 Loihi2 均需大规模神经仿真验证。</li>
         </ol>
 
-        <h3>中期（3-7年）潜在方向</h3>
-        <ol start="4">
-          <li><strong>具身 AI 训练基础设施</strong>：数字生物仿真环境用于强化学习，提供比现有物理引擎更真实的生物动力学</li>
-          <li><strong>BCI 信号解读参考图谱</strong>：BCI 市场2034年预计128亿美元，数字大脑可作为脑机接口信号解读的"参考字典"</li>
+        <h3>⚠️ 市场规模重要说明</h3>
+        <div class="callout callout-danger">
+          常见的"AI制药市场$69亿（2025）"是AI在整个制药行业的应用总市场，涵盖靶点发现、分子设计、临床优化等所有细分。数字器官属于其中的in silico毒理学/ADMET细分，<strong>实际可服务市场（SAM）约$1-3亿（2030年，且前提是至少一个产品完成药企验证）</strong>——比总市场小约50倍。在没有任何付费药企客户的情况下，用$69亿定义市场机会是严重误导。
+        </div>
+
+        <h3>近期（1-3年）可能落地</h3>
+        <ol>
+          <li><strong>科研仿真工具平台（SaaS）</strong>：数字线虫/果蝇作为标准化实验平台，出租给学术机构和小型药企。估计全球可服务市场$2,000-5,000万/年。注：Schrödinger类比在规模上不成立——Schrödinger进入时分子动力学已有40年验证，马雷面对的是zero pharma precedent。</li>
+          <li><strong>数字器官辅助药物研发</strong>：马雷"数字肾脏"瞄准药物肾毒性测试。药企会将其用作<strong>补充筛选层</strong>（减少20%动物实验），而非替代。实际可寻址市场约$2,000-6,000万（全球）。直接竞争对手：Emulate Bio（器官芯片）已拿到礼来、强生合同，提供真实生物读出，对药企更直观可信。</li>
         </ol>
 
-        <h3>商业价值粗估</h3>
+        <h3>中期（3-7年）潜在方向</h3>
+        <ol start="3">
+          <li><strong>具身AI训练基础设施</strong>：数字生物仿真环境用于强化学习。与DeepMind直接重叠，独立商业化空间有限。</li>
+          <li><strong>神经形态计算验证平台</strong>：<span style="color:var(--red)">降级为低优先级</span>——大厂自建内部工具，不向外采购；验证平台细分<5%，商业实现概率&lt;10%。</li>
+          <li><strong>BCI信号解读</strong>：<span style="color:var(--red)">重新定性</span>——BCI解码依赖功能信号（实时电极读数），不依赖纳米分辨率结构连接组。$128亿BCI市场与马雷的连接组建模工作几乎无直接关联，应从核心商业路径中移除。</li>
+        </ol>
+
+        <h3>商业价值概览（修订后）</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>方向</th><th>潜在市场</th><th>马雷相关度</th><th>变现时间</th></tr></thead>
+            <thead><tr><th>方向</th><th>实际可服务市场</th><th>马雷相关度</th><th>最快变现时间</th></tr></thead>
             <tbody>
-              <tr><td>AI药物研发工具（数字器官）</td><td>$69亿（2025）</td><td><span style="color:var(--green)">高</span></td><td>3-5年</td></tr>
-              <tr><td>科研SaaS平台</td><td>小众高利润</td><td><span style="color:var(--green)">高</span></td><td>2-4年</td></tr>
-              <tr><td>神经形态计算验证</td><td>$68亿（2030）</td><td><span style="color:var(--amber)">中</span></td><td>4-6年</td></tr>
-              <tr><td>BCI参考图谱</td><td>$128亿（2034）</td><td><span style="color:var(--red)">低—中</span></td><td>7-10年</td></tr>
+              <tr><td>科研SaaS平台（数字线虫/果蝇）</td><td>$2,000-5,000万</td><td><span style="color:var(--green)">高</span></td><td>3-5年</td></tr>
+              <tr><td>数字器官（药企筛选补充工具）</td><td>$2,000-6,000万（全球）</td><td><span style="color:var(--green)">高</span></td><td>5-8年</td></tr>
+              <tr><td>连接组重建服务（国内版Zetta AI）</td><td>待估（确定性最高）</td><td><span style="color:var(--amber)">中</span></td><td>3-5年</td></tr>
+              <tr><td>神经形态芯片验证</td><td>&lt;$500万</td><td><span style="color:var(--red)">低</span></td><td>不确定</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3>主要障碍</h3>
         <ol>
-          <li><strong>算力扩展瓶颈</strong>：从302→125,000已耗巨资，到小鼠（+23万倍）尚无清晰技术路线</li>
-          <li><strong>精度-速度 tradeoff</strong>：高精度模型计算极慢；低精度模型牺牲生物真实性，可能丧失科学价值</li>
-          <li><strong>数据壁垒</strong>：完整连接组获取需大型电镜设施+数年人工标注，FlyWire耗资数亿美元</li>
-          <li><strong>商业验证空白</strong>：迄今无任何数字生物工具被药企用于真实研发决策</li>
-          <li><strong>学术体制障碍</strong>：马雷团队在国家体制内，IP归属和成果转化路径不透明</li>
+          <li><strong>算力扩展瓶颈</strong>：从302→139,255（突触增加7,000倍）已耗巨资，到小鼠（突触再增~1,000倍）尚无清晰技术路线</li>
+          <li><strong>FDA资质认证</strong>：in silico model qualification（SEAC流程）要求100+历史化合物数据、机制可解释性，完整认证<strong>7-10年</strong>，非3-5年</li>
+          <li><strong>商业验证空白</strong>：迄今无任何数字生物工具被药企采购用于真实研发决策</li>
+          <li><strong>学术体制障碍</strong>：马雷spin-off IP谈判实际耗时<strong>18-24个月</strong>，非"Year 1内完成"</li>
+          <li><strong>数据安全法</strong>：中国境内电镜数据不能合法上传境外云端处理，限制与跨国药企的数据合作</li>
         </ol>
       </div>
     </section>
@@ -1258,26 +1334,36 @@
         </div>
 
         <h3>科学层面的根本质疑</h3>
-        <p><strong>"连接图谱 → 行为"这条因果链本身未被证立</strong>。当前所有数字生命模型有一个共同的未验证假设：只要知道神经元的连接关系，就能预测生物体的行为。但神经科学界对此存在重大争议：</p>
+        <p><strong>质疑1：C. elegans 40年的教训——连接组≠行为可预测</strong></p>
+        <p>秀丽线虫的302个神经元连接组自1986年起已知，四十年后仍无法仅凭连接组完整预测其所有行为。这不是计算能力问题，而是理论问题：连接组提供了电路图，但行为还取决于神经元即时状态、神经调质水平、体内代谢状态……这些都不在连接组中。如果40年的线虫研究没能证立"连接组→行为"因果链，我们没有理由认为果蝇、小鼠的仿真会实现这一突破。</p>
+
+        <p><strong>质疑2：神经调质缺失不是"附加功能"缺失，而是"行为状态"缺失</strong></p>
+        <p>多巴胺在不同核团有截然不同的功能（VTA→奖励学习 vs. 黑质→运动控制），血清素调节攻击/社交行为，乙酰胆碱控制觉醒状态。没有神经调质的仿真模型，不能在饥饿和饱足状态下产生不同行为，不能在恐惧和安全状态下切换策略——而这些是动物最基本的行为模式。</p>
+
+        <p><strong>质疑3：胶质细胞缺失导致无法预测病理状态</strong></p>
+        <p>胶质细胞约占脑细胞质量50%。星形胶质细胞调节突触传递（三方突触），少突胶质细胞决定动作电位传导速度，小胶质细胞负责突触剪枝。缺失胶质细胞的仿真无法预测：癫痫发作动态、麻醉药效应、学习固化过程、神经退行性疾病进展——这些恰恰是药企最关心的场景。</p>
+
+        <p><strong>质疑4：突触可塑性缺失影响毫秒级行为，非仅"长期学习"</strong></p>
+        <p>短时突触可塑性（毫秒-秒级的突触易化/抑制）影响每一次刺激响应，线虫的趋食行为本身就涉及感觉适应（habituation）——这是毫秒级的可塑性效应。一个"静态连接组"驱动的模型，甚至无法正确复现最简单行为的时间动态。</p>
+
         <ul>
-          <li><strong>神经调质缺失</strong>：多巴胺、血清素等化学信号完全缺失，但它们是调节动物行为的核心因素</li>
-          <li><strong>胶质细胞缺失</strong>：大脑中胶质细胞数量与神经元相当，其功能被当前模型完全忽略</li>
-          <li><strong>静态快照问题</strong>：连接组是某一时刻的结构截图，不包含突触可塑性（学习与记忆的物理基础）</li>
+          <li><strong>技术跳跃的非线性本质</strong>：果蝇→小鼠神经元增加500倍，突触密度从358增至~1,000/神经元，H-H计算量超线性增长。小鼠全脑连接组目前仅完成0.2%，在数据根本不存在的情况下，任何"数字小鼠路线图"都是空谈</li>
           <li><strong>仿真 ≠ 等价</strong>：数字果蝇能走路，不代表它在"感知"——结构复现与功能等价是两件不同的事</li>
         </ul>
-        <p>从线虫（302）到果蝇（125,000）已是方法论的重大挑战，从果蝇到小鼠（7000万）是560倍的进一步跳跃。这不是"更快的计算机+更多时间"就能解决的问题，可能需要全新的理论突破。</p>
 
         <h3>商业层面的根本质疑</h3>
         <ul>
-          <li><strong>没有可投资的商业主体</strong>：马雷课题组是学术单位；Eon Systems 是美国公司，中国资本进入有地缘政治障碍；国内尚无以此为核心技术的商业主体</li>
-          <li><strong>大厂降维打击风险</strong>：Allen Brain Institute（20年数据积累）、Google DeepMind（Janelia合作）、Zetta AI——一旦方向被证明可行，小团队护城河几乎为零</li>
-          <li><strong>投资回收期问题</strong>：变现周期可能15-20年，一般 VC 结构无法承载</li>
+          <li><strong>没有可投资的商业主体</strong>：马雷课题组是学术单位；Eon/Zetta是美国公司，中国资本进入面临CFIUS审查；国内尚无以此为核心技术的商业主体</li>
+          <li><strong>药企不存在"早期采购者"</strong>：没有药企有动机成为数字器官的第一个付费客户（监管责任风险、内部流程重构、无法向FDA解释）。2028年前药企签付费PoC合同的概率：15-20%</li>
+          <li><strong>FDA资质认证是时间长墙</strong>：完整认证7-10年，意味着2026年开始的5年内，任何数字器官产品在美国都无法以"监管认可工具"身份出售</li>
+          <li><strong>大厂降维打击风险</strong>：DeepMind（2025年已发果蝇RL论文）、Allen Institute（20年数据）——这不是"以后会面临的风险"，而是当前已经开始发生的威胁</li>
         </ul>
 
         <h3>中国特有的额外风险</h3>
         <ul>
           <li>国内电镜成像、自动化神经元重建的硬件基础设施弱于美欧</li>
-          <li>数据安全法限制跨境学术合作，而该方向强依赖 FlyWire 等国际开放数据集</li>
+          <li>数据安全法限制跨境学术合作，强依赖FlyWire等国际开放数据集的路线面临法律障碍</li>
+          <li>中国资本投资美国生物技术面临CFIUS审查，连接组算法可能触发军民两用审查</li>
           <li>国家级设施资金稳定但决策周期长，不适合需要快速迭代的商业竞争节奏</li>
         </ul>
       </div>
@@ -1352,38 +1438,60 @@
         </div>
       </div>
       <div class="content">
+        <div class="callout callout-warn">
+          <strong>关于"建立信息优先权"的诚实说明</strong>：不投资的前提下，创始人没有动力分享非公开信息。真正的选择是二选一：<strong>选项A</strong>——做$5-10M象征性天使参与（国内标的），换取董事会信息权；<strong>选项B</strong>——坦承这是"等待再评估"，2027-2028年依据商业验证结果再决策。模糊的"关注"既不能获得真正信息，也浪费关系资本。
+        </div>
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-dot t-now"></div>
-            <div class="timeline-label t-now">现在（2026年）— 观察，不出手</div>
+            <div class="timeline-label t-now">现在（2026年）— 观察，明确你在等什么</div>
             <div class="timeline-body">
-              核心原因：没有可投的商业主体，没有商业验证先例，技术路线尚未被同行评审确认。<br><br>
-              <strong>观察指标：</strong><br>
-              · Eon Systems 具身演示（2026.03）是否完成同行评审发表（Nature 2024 正刊已发表静态仿真，具身层方法细节仍待评审）<br>
-              · 马雷团队或智源是否有 spin-off 动作<br>
-              · 是否出现第一家被大型药企采购数字生物工具的公司
+              核心原因：没有可投的商业主体，没有商业验证先例，FDA资质路径7-10年，技术路线尚未被独立验证。<br><br>
+              <strong>关键观察指标：</strong><br>
+              · 马雷团队是否有spin-off动作（判断商业化意愿和IP解决进度）<br>
+              · <strong>是否出现第一家被大型药企签付费PoC合同的数字生物工具公司</strong>（整个赛道最核心的验证事件）<br>
+              · Zetta AI是否完成A轮融资（若2026年底仍无A轮，商业模式存疑）<br>
+              · DeepMind是否宣布系统性进入连接组学（若宣布，全赛道概率大幅下调）
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot t-watch"></div>
-            <div class="timeline-label t-watch">中期（3-5年）— 入场触发条件</div>
+            <div class="timeline-label t-watch">中期（3-7年）— 入场触发条件</div>
             <div class="timeline-body">
               满足以下<strong>任意两条</strong>可考虑介入：<br><br>
-              1. 出现经同行评审、具备可重复性的果蝇/线虫全脑仿真结果<br>
-              2. 有大型药企（辉瑞/礼来/阿斯利康等）真实采购数字生物仿真工具<br>
-              3. 小鼠级别仿真出现清晰可行的技术路线<br>
-              4. 国内出现以此为核心技术、有明确IP权属的商业主体<br>
-              5. 马雷团队宣布商业化计划或成立公司
+              1. <strong>药企付费PoC</strong>：有大型药企（辉瑞/礼来/阿斯利康/恒瑞等）真实签约采购数字生物工具（不是"合作研究"，是付费采购）<br>
+              2. <strong>FDA发布指导意见</strong>：FDA发布数字器官in silico toxicology专项指导意见（标志监管路径清晰）<br>
+              3. 小鼠连接组重大进展：完成>10%，出现可信的计算路线图<br>
+              4. 国内商业主体出现：以连接组重建或数字器官为核心技术、有明确IP权属的国内商业公司<br>
+              5. 马雷团队宣布商业化：spin-off正式成立并启动药企谈判
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot t-entry"></div>
-            <div class="timeline-label t-entry">当前最合理行动（不花钱但有价值）</div>
+            <div class="timeline-label t-entry">商业化概率汇总（更新）</div>
             <div class="timeline-body">
-              1. <strong>建立与马雷实验室的直接联系</strong>：了解产业化计划、IP 归属、合作意向<br>
-              2. <strong>跟踪 Eon Systems 融资动态</strong>：若完成 B 轮并有药企参与，评估海外配置<br>
-              3. <strong>关注智源（BAAI）商业化路径</strong>：了解数字生命是否在其产业化议程中<br>
-              4. <strong>列入"5年观察名单"</strong>，每半年更新信息，设定入场条件
+              <div class="table-wrap" style="margin-top:8px;">
+                <table>
+                  <thead><tr><th>主体</th><th>5年商业化概率</th><th>主要下调因素</th></tr></thead>
+                  <tbody>
+                    <tr><td>马雷（数字器官）</td><td><span style="color:var(--amber)"><strong>12-18%</strong></span></td><td>spin-off延迟、FDA7-10年、Emulate Bio竞争、DeepMind威胁</td></tr>
+                    <tr><td>Eon Systems</td><td><span style="color:var(--red)"><strong>8-12%</strong></span></td><td>LIF无法支撑药理预测、数字小鼠路线不确定、投资方信息不清</td></tr>
+                    <tr><td>Zetta AI</td><td><span style="color:var(--amber)"><strong>20-28%</strong></span></td><td>A轮缺失危险信号、CAVE开源风险、客户仍限于学术</td></tr>
+                    <tr><td>整体赛道（5年内>$1亿收入）</td><td><span style="color:var(--red)"><strong>10-15%</strong></span></td><td>DeepMind/Allen开源风险、FDA7-10年、市场规模被高估</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot t-entry"></div>
+            <div class="timeline-label t-entry">当前最合理行动</div>
+            <div class="timeline-body">
+              1. <strong>建立与马雷实验室的直接联系</strong>：了解spin-off进展、IP归属状态、北大谈判进度<br>
+              2. <strong>寻找"国内版Zetta AI"机会</strong>：连接组重建工业化，国内无对标，确定性最高，不依赖因果链假设<br>
+              3. <strong>跟踪Eon Systems融资动态</strong>：若完成B轮（$30M+知名VC+药企参与），可评估LP结构间接参与<br>
+              4. <strong>关注智源（BAAI）商业化路径</strong>：是否将数字生命纳入产业化议程<br>
+              5. <strong>列入"7年观察名单"</strong>（修订为7年），等待FDA指导意见和第一个药企验证案例
             </div>
           </div>
         </div>
@@ -1407,15 +1515,35 @@
           </div>
           <div class="check-item check-pri-high">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div><strong>【高】LessWrong 批评文章</strong>《No, we haven't uploaded a fly yet》— 了解专业反驳论点</div>
+            <div><strong>【高】FDA SEAC in silico model qualification 流程</strong>— 了解数字器官监管路径真实时间线（核实是否真的7-10年）</div>
           </div>
           <div class="check-item check-pri-high">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div><strong>【高】接触马雷实验室</strong>（maleilab.cn）— 重点问：有无产业化计划？IP 归谁？</div>
+            <div><strong>【高】接触马雷实验室</strong>（maleilab.cn）— 重点问：spin-off进展？IP归谁？北大谈判状态？</div>
+          </div>
+          <div class="check-item check-pri-high">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><strong>【高】Emulate Bio 商业模式与定价分析</strong>— 数字肾脏的直接竞争基准，了解药企实际付款意愿和合同结构</div>
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div><strong>【中】Eon Systems 技术博客 + 创始人背景</strong>（Michael Andregg，连续创业者，Halcyon Molecular / Fathom Radiant）— 已完成初步调研；下一步核实投资方真实信息（K1 Investment 记录有误）及 B 轮进展</div>
+            <div><strong>【中】LessWrong 批评文章</strong>《No, we haven't uploaded a fly yet》— 了解专业反驳论点，校准对Eon的判断</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【中】Eon Systems 融资状态核实</strong>（Michael Andregg，Halcyon Molecular / Fathom Radiant）— 核实K1 Investment记录有误后的真实投资方；跟踪B轮进展</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【中】Zetta AI A 轮融资状态核实</strong>（种子轮2023年，至今28个月无A轮）— 直接联系Khosla Ventures或Zetta AI，了解公司运营状态；A轮缺失是危险信号</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【中】Allen Brain Institute Brain Knowledge Platform 战略方向</strong>— 评估开源竞争风险（若开源数字小鼠，商业市场直接受冲击）</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div><strong>【中】DeepMind connectomics 路线图</strong>— 是否有系统性投入计划（已有2025年果蝇RL论文）；若宣布，全赛道概率大幅下调</div>
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1425,13 +1553,17 @@
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <div><strong>【低】FlyWire 数据开放协议与商业化限制条款</strong>— 判断数据壁垒是否真实</div>
           </div>
-          <div class="check-item check-pri-mid">
-            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div><strong>【中】Zetta AI A 轮融资状态核实</strong>（种子轮 2023 年，至今逾2年无 A 轮公开记录）— 直接联系 Khosla Ventures 或 Zetta AI 了解公司当前状态</div>
+          <div class="check-item check-pri-low">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><strong>【低】BBP/EBRAINS 现状</strong>（EPFL，Blue Brain Project后继）— 欧洲竞争者后续发展</div>
           </div>
-          <div class="check-item check-pri-mid">
-            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div><strong>【中】State of Brain Emulation Report 2025（arXiv: 2510.15745）</strong>— 阅读领域最新共识，时间线预测（小鼠 2030s，狨猴 2040s）</div>
+          <div class="check-item check-pri-low">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><strong>【低】CFIUS 投资审查流程</strong>— 中国资本投资Eon/Zetta的可行性评估（连接组算法可能触发军民两用审查）</div>
+          </div>
+          <div class="check-item check-pri-low">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><strong>【低】State of Brain Emulation Report 2025（arXiv: 2510.15745）</strong>— 阅读领域最新共识，核实时间线预测（小鼠2030s，狨猴2040s）</div>
           </div>
         </div>
       </div>
@@ -1659,9 +1791,12 @@
           </div>
         </div>
 
-        <h3>全球格局：最大系统性风险</h3>
+        <h3>全球格局：系统性风险排序</h3>
         <div class="callout callout-danger">
-          <strong>Google/DeepMind + Janelia 的组合</strong>：如果 DeepMind 将 AlphaFold 的成功模式复制到连接组领域（用 AI 大规模处理电镜数据 → 自动化重建 → 高精度仿真），现有所有中小型玩家将面临极大压力。
+          <strong>风险1（最高）：Google DeepMind 系统性进入</strong>：2025年已发果蝇RL论文，若将AlphaFold模式复制到连接组领域，所有中小玩家面临灭顶压力。<strong>概率评估：20-30%（5年内）</strong>，一旦发生，全赛道商业化概率再下调30-50%。
+        </div>
+        <div class="callout callout-warn">
+          <strong>风险2（高）：Allen Institute 开源数字小鼠</strong>：Brain Knowledge Platform（2024）显示其有意推进系统化。若开源，直接消灭商业市场。<strong>概率评估：15-20%（5年内）</strong>。
         </div>
 
         <h3>对投资决策的核心启示</h3>
@@ -1672,15 +1807,19 @@
           </div>
           <div class="check-item check-pri-high">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <div><strong>当前最可投资的是"上游"</strong>：连接组数据生产是目前最确定的价值创造点，Zetta AI 是全球唯一纯商业化玩家（CEO Zhen Lee / Google Brain H01；联创 Thomas Macrina / Princeton Seung Lab；团队~6人，2023年 Khosla Ventures $8M 种子），国内无对标。但 A 轮至今未公开（逾2年），需核实融资状况</div>
+            <div><strong>当前最可投资的是"上游"</strong>：连接组数据生产是目前最确定的价值创造点，不依赖连接组→行为因果链假设。Zetta AI 是全球唯一纯商业化玩家（CEO Zhen Lee / Google Brain H01；联创 Thomas Macrina / Princeton Seung Lab；团队~6人，2023年 Khosla Ventures $8M 种子），但 A 轮28个月未公开是危险信号。<strong>国内版Zetta AI 是最佳入场机会</strong>——国内无对标，市场确定性高</div>
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <div><strong>马雷的价值需要制度性突破</strong>：不是科学问题（已经做到世界顶尖），而是 IP 归属、spin-off 路径、商业主体建立</div>
+            <div><strong>马雷的价值需要制度性突破</strong>：不是科学问题（已经做到世界顶尖），而是 IP 归属、spin-off 路径、商业主体建立。spin-off实际耗时18-24个月，需提前布局</div>
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <div><strong>Eon Systems 是压力测试指标</strong>：若 Eon 能在12个月内获得下轮融资（$30M+），马雷团队的商业化窗口将进一步收窄</div>
+            <div><strong>商业化概率已全面下调</strong>：综合DeepMind威胁、FDA时间线、市场规模修正，各方5年概率较原估计下调约50%。马雷12-18%，Eon 8-12%，Zetta 20-28%，整体赛道10-15%</div>
+          </div>
+          <div class="check-item check-pri-mid">
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Eon Systems 是压力测试指标</strong>：若 Eon 能在12个月内获得下轮融资（$30M+，知名VC+药企参与），可一定程度验证市场叙事；若18个月内无进展，赛道整体信心受损</div>
           </div>
         </div>
       </div>
@@ -1705,9 +1844,9 @@
         </div>
 
         <h3>① AI 基础设施对 H-H 仿真计算的影响</h3>
-        <p>H-H 仿真的计算图是高度稀疏、不规则的——神经元之间的连接是稀疏图，不是矩阵乘法。GPU 对稀疏图遍历的实际有效利用率通常低于 10%。</p>
+        <p>H-H 仿真的计算图是稀疏、不规则的——神经元之间的连接是稀疏图，不是密集矩阵乘法。GPU 对稀疏图遍历的实际有效利用率低于密集运算，现代稀疏张量库（cuSPARSE）对典型神经稀疏矩阵可达<strong>15-30%</strong>（注：早期文献的"&lt;10%"为2020年前数据，已过时），相比密集运算80-90%的峰值仍显著低效。</p>
         <div class="callout callout-warn">
-          神经形态芯片（Loihi 2、BrainScaleS-2）是正确方向，能效比 GPU 高 1,000 倍以上，但当前规模约 100 万神经元，距离全脑 860 亿还差 <strong>5 个数量级</strong>。基础设施对 H-H 仿真的加速是线性的，不是颠覆性的。
+          神经形态芯片（Loihi 2、BrainScaleS-2）是正确方向，能效比 GPU 高约1,000倍（BrainScaleS-2可实现~1,000倍生物时间加速，含模拟电路噪声权衡），但当前规模约100万神经元，距离全脑860亿还差<strong>5个数量级</strong>。全脑实时H-H仿真需要专用硬件，不是堆更多GPU。
         </div>
 
         <h3>② Foundation Model 对连接组重建的影响（最大贡献点）</h3>
