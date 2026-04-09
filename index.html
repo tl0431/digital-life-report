@@ -940,7 +940,7 @@
             <div class="roadmap-body">
               <div class="roadmap-body-title">第四代（目标）：小鼠全脑仿真</div>
               <div class="roadmap-body-meta"><span>7,000万 神经元</span><span>~2028</span><span style="color:var(--muted);font-size:12px;">Eon 计划</span></div>
-              <p>从果蝇到小鼠神经元增加<strong>500倍</strong>，突触密度从~358增至~1,000/神经元，H-H计算量超线性增长。小鼠全脑连接组目前<strong>仅完成约0.2%</strong>，技术路线完全未验证。</p>
+              <p>从果蝇到小鼠神经元增加<strong>500倍</strong>，突触密度从~1,078增至~1,000/神经元（总突触数增加约50万倍），H-H计算量超线性增长。小鼠全脑连接组目前<strong>仅完成约0.2%</strong>，技术路线完全未验证。</p>
             </div>
           </div>
           <div class="roadmap-item">
@@ -960,7 +960,7 @@
             <thead><tr><th>生物</th><th>神经元数</th><th>突触总数</th><th>突触/神经元</th><th>H-H计算量（相对）</th></tr></thead>
             <tbody>
               <tr><td>C. elegans</td><td>302</td><td>~7,000</td><td>~23</td><td>基准</td></tr>
-              <tr><td>果蝇</td><td>~139,255</td><td>~5,000万</td><td>~358</td><td><strong>~7,000x</strong></td></tr>
+              <tr><td>果蝇（FlyWire完整连接组）</td><td>~139,255</td><td><strong>~1.5亿</strong></td><td><strong>~1,078</strong></td><td><strong>~21,000x</strong></td></tr>
               <tr><td>小鼠</td><td>7,000万</td><td>~70万亿</td><td>~1,000</td><td><strong>~500-1,000x（相对果蝇）</strong></td></tr>
               <tr><td>人脑</td><td>860亿</td><td>~100万亿</td><td>~1,200（皮层可达6万）</td><td>数量级不可估</td></tr>
             </tbody>
@@ -983,12 +983,27 @@
         <p>2026年3月，旧金山初创公司 Eon Systems 在 YouTube 发布视频，声称实现"全球首个多行为全脑仿真"，展示数字果蝇行走、清洁触须等行为。Elon Musk 在 X 上评论，引发全球数千万次曝光。</p>
 
         <h3>技术成果（客观层面）</h3>
+
+        <h4>Nature 2024 论文成果</h4>
+        <p>Shiu et al., "A Drosophila computational brain model reveals sensorimotor processing," <em>Nature</em> 634, 210-219 (Oct 2, 2024)</p>
+        <div class="callout callout-info">
+          <strong>机构归属</strong>：论文发表时，第一作者 Philip K. Shiu 隶属加州大学伯克利分校（UC Berkeley）与 Janelia Research Campus，后加入 Eon Systems 担任 Senior Scientist。
+        </div>
         <ul>
-          <li>基于 FlyWire 开放连接组（~139,255 神经元 + 5,000万突触）构建神经网络模型</li>
+          <li>基于 FlyWire 开放连接组（~139,255 神经元）构建计算神经预测模型</li>
           <li>使用<strong>泄漏积分发放（LIF）简化神经元模型</strong>（非Hodgkin-Huxley），结合ML预测神经递质类型</li>
-          <li>将大脑模型连接到 MuJoCo 物理引擎中的虚拟果蝇身体</li>
+          <li>模型对特定运动神经元放电序列的预测准确率达 <strong>91-95%</strong>（定义：模型推算的神经活动与真实果蝇脑记录的神经活动重叠度）</li>
+          <li><strong>该论文完全没有引入物理引擎或构建3D虚拟身体</strong>，是纯计算维度的神经发放预测研究，用光遗传学进行生物学验证</li>
+        </ul>
+
+        <h4>2026年3月工程演示成果</h4>
+        <div class="callout callout-warn">
+          <strong>注意</strong>：以下为 Eon Systems 2026年3月发布的工程演示视频，尚未经同行评审，与上述 Nature 2024 论文是独立的两件工作。
+        </div>
+        <ul>
+          <li>将上述神经网络模型连接到 MuJoCo 物理引擎中的虚拟果蝇身体</li>
           <li>首次演示了连接组约束下的多种行为（行走、清洁、觅食）</li>
-          <li>论文：Shiu et al., <em>Nature</em> 634, 210-219 (Oct 2, 2024)</li>
+          <li>官方命名"First Multi-Behavior Brain Upload"，病毒式传播，Elon Musk 转发</li>
         </ul>
 
         <h3>专业批评（有据可查）</h3>
@@ -996,7 +1011,9 @@
           <strong>方法论层面</strong>：神经元静息态为 0 Hz，靠人工"电击"特定神经元触发行为，而非完整感知输入驱动。关键运动神经元在扫描数据中存在缺失，模型不完整。
         </div>
         <div class="callout callout-danger">
-          <strong>身体 vs. 大脑的贡献问题（核心争议）</strong>：MuJoCo 物理引擎的阻尼稳定、惯性恢复、重力补偿在随机激活下已能产生类行走模式。研究表明简单具身系统中物理形态可承担50-70%的"表观智能"。目前<strong>没有消融实验（ablation study）</strong>量化神经网络对行为的独立贡献，91-95%的行为准确率应被视为"具身系统整体准确率"，而非"神经网络准确率"。
+          <strong>身体 vs. 大脑的贡献问题（核心争议）</strong>：MuJoCo 物理引擎的阻尼稳定、惯性恢复、重力补偿在随机激活下已能产生类行走模式。研究表明简单具身系统中物理形态可承担50-70%的"表观智能"（Pfeifer &amp; Bongard 2007，理论性经验估算，非严格实验数据）。<br><br>
+          <strong>关于 91-95% 准确率的正确理解</strong>：这一数字来自 Nature 2024 论文，定义是<strong>计算模型对特定运动神经元放电序列的预测准确率</strong>，是有效的神经科学指标，与 MuJoCo 物理引擎或身体惯性无关。<br><br>
+          <strong>2026年3月具身演示的核心问题</strong>：目前<strong>没有消融实验（ablation study）</strong>量化神经网络对具身行为的独立贡献比例，无法回答"如果去掉神经网络，仅靠物理引擎随机激活，行为会崩溃多少"。
         </div>
         <div class="callout callout-danger">
           <strong>功能层面</strong>：数字果蝇无饥饿感、无恐惧、无学习、无神经可塑性。神经调质（多巴胺、血清素）与胶质细胞在模型中完全缺失——LIF 简化模型无法定量预测离子通道级别的药理效应。
@@ -1091,7 +1108,7 @@
             <div class="paper-body">
               <div class="paper-title">数字肾脏科学计划</div>
               <div class="paper-journal">National Science Review · 2025</div>
-              <div class="paper-desc">将"数字生命"方法论从神经系统扩展到器官层级。建立可仿真的肾功能计算模型，用于药物肾毒性测试和个性化用药预测。<strong>商业化潜力最明确的方向</strong>。</div>
+              <div class="paper-desc">将"数字生命"方法论从神经系统扩展到器官层级。建立可仿真的肾功能计算模型，用于药物肾毒性测试和个性化用药预测。<strong>潜在商业化方向中叙事最顺，但技术就绪度尚待验证</strong>（神经电生理建模→肾单位功能建模存在方法论跨越，目前无药企验证数据）。</div>
             </div>
           </div>
           <div class="paper-card">
@@ -1159,7 +1176,7 @@
                 <td><strong>Eon Systems</strong><br><span class="badge badge-us">美国</span> <span class="badge badge-com">初创·PBC</span></td>
                 <td>中游·具身仿真</td>
                 <td>Nature 2024正刊（LIF+MuJoCo）；2026.03多行为果蝇演示</td>
-                <td>种子轮（投资方待核实）；无药企付费合同</td>
+                <td>种子轮（Khosla Ventures 领投，2025）；无药企付费合同</td>
                 <td>LIF无法支撑药理预测；数字小鼠路线不确定；鼠脑连接组仅0.2%</td>
               </tr>
               <tr>
@@ -1311,10 +1328,10 @@
         <h3>主要障碍</h3>
         <ol>
           <li><strong>算力扩展瓶颈</strong>：从302→139,255（突触增加7,000倍）已耗巨资，到小鼠（突触再增~1,000倍）尚无清晰技术路线</li>
-          <li><strong>FDA资质认证</strong>：in silico model qualification（SEAC流程）要求100+历史化合物数据、机制可解释性，完整认证<strong>7-10年</strong>，非3-5年</li>
+          <li><strong>FDA资质认证</strong>：需区分两个场景——①<strong>监管申报支撑</strong>：SEAC流程要求100+历史化合物数据、机制可解释性，完整认证<strong>7-10年</strong>；②<strong>药企内部早期筛选工具</strong>：无需FDA完整认证，内部验证后即可采购（FDA现代化法案2.0，2022年），商业化路径更短，但市场规模和定价能力相应受限</li>
           <li><strong>商业验证空白</strong>：迄今无任何数字生物工具被药企采购用于真实研发决策</li>
           <li><strong>学术体制障碍</strong>：马雷spin-off IP谈判实际耗时<strong>18-24个月</strong>，非"Year 1内完成"</li>
-          <li><strong>数据安全法</strong>：中国境内电镜数据不能合法上传境外云端处理，限制与跨国药企的数据合作</li>
+          <li><strong>数据安全法</strong>：<strong>人类脑样本数据</strong>出境受《人类遗传资源管理条例》严格限制；<strong>模式生物（果蝇、小鼠）电镜数据</strong>出境在现行法规下障碍较小，但监管不确定性和合规审查成本构成实质性摩擦，限制与跨国药企的数据合作</li>
         </ol>
       </div>
     </section>
@@ -1355,14 +1372,14 @@
         <ul>
           <li><strong>没有可投资的商业主体</strong>：马雷课题组是学术单位；Eon/Zetta是美国公司，中国资本进入面临CFIUS审查；国内尚无以此为核心技术的商业主体</li>
           <li><strong>药企不存在"早期采购者"</strong>：没有药企有动机成为数字器官的第一个付费客户（监管责任风险、内部流程重构、无法向FDA解释）。2028年前药企签付费PoC合同的概率：15-20%</li>
-          <li><strong>FDA资质认证是时间长墙</strong>：完整认证7-10年，意味着2026年开始的5年内，任何数字器官产品在美国都无法以"监管认可工具"身份出售</li>
+          <li><strong>FDA资质认证：两条时间线</strong>：①<strong>监管申报支撑</strong>：完整认证7-10年，2026年开始的5年内无法以"监管认可工具"身份出售；②<strong>药企内部早期筛选工具</strong>：无需FDA完整认证，内部验证后即可采购（FDA现代化法案2.0，2022年），但市场规模和定价能力相应受限</li>
           <li><strong>大厂降维打击风险</strong>：DeepMind（2025年已发果蝇RL论文）、Allen Institute（20年数据）——这不是"以后会面临的风险"，而是当前已经开始发生的威胁</li>
         </ul>
 
         <h3>中国特有的额外风险</h3>
         <ul>
           <li>国内电镜成像、自动化神经元重建的硬件基础设施弱于美欧</li>
-          <li>数据安全法限制跨境学术合作，强依赖FlyWire等国际开放数据集的路线面临法律障碍</li>
+          <li>数据安全法：人类脑样本数据出境受《人类遗传资源管理条例》严格限制；模式生物电镜数据出境障碍较小，但监管不确定性和合规审查成本构成实质性摩擦，限制跨国药企数据合作</li>
           <li>中国资本投资美国生物技术面临CFIUS审查，连接组算法可能触发军民两用审查</li>
           <li>国家级设施资金稳定但决策周期长，不适合需要快速迭代的商业竞争节奏</li>
         </ul>
@@ -1615,8 +1632,8 @@
             <thead><tr><th>指标</th><th>C. elegans（天宝）</th><th>果蝇（FlyWire）</th><th>倍数</th></tr></thead>
             <tbody>
               <tr><td>神经元数</td><td>302</td><td>125,000</td><td><span style="color:var(--red);font-weight:600">414x</span></td></tr>
-              <tr><td>突触数</td><td>7,000</td><td>5,000万</td><td><span style="color:var(--red);font-weight:600">7,143x</span></td></tr>
-              <tr><td>平均连接度</td><td>~23/神经元</td><td>~400/神经元</td><td><span style="color:var(--amber);font-weight:600">17x</span></td></tr>
+              <tr><td>突触数</td><td>7,000</td><td><strong>~1.5亿</strong></td><td><span style="color:var(--red);font-weight:600"><strong>~21,429x</strong></span></td></tr>
+              <tr><td>平均连接度</td><td>~23/神经元</td><td><strong>~1,078/神经元</strong></td><td><span style="color:var(--amber);font-weight:600"><strong>46.9x</strong></span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1654,7 +1671,7 @@
 
         <h3>实时 Demo 的三条硬件路径</h3>
         <div class="callout callout-danger">
-          <strong>GPU 堆量走不通</strong>：H-H 仿真时间步 dt=0.025ms，5,000万突触的通信量约 200MB/步，即便用 NVLink 传输本身就需要 0.33ms，已是 dt 预算的 13 倍。无论堆多少 A100，实时 H-H 果蝇仿真在 GPU 架构上存在物理上限。
+          <strong>GPU 堆量走不通</strong>：H-H 仿真时间步 dt=0.025ms，1.5亿突触的通信量约 600MB/步，即便用 NVLink 传输本身就需要 ~1ms，已是 dt 预算的 40 倍。无论堆多少 A100，实时 H-H 果蝇仿真在 GPU 架构上存在物理上限。
         </div>
         <div class="table-wrap">
           <table>
@@ -1698,7 +1715,7 @@
 
         <div class="callout callout-info">
           <strong>马雷 vs 吴思</strong>：马雷做特定生物体的完整数字仿真（在特定芯片上跑完整 SPICE 仿真），吴思做通用脑动力学计算框架（开发通用 SPICE 仿真引擎）。两者互补，不直接竞争。<br><br>
-          <strong>马雷 vs 骆清铭</strong>：上下游关系。骆清铭做"原材料生产"（成像数据），马雷做"数据加工制造"（仿真建模）。注意：fMOST 光学分辨率（~300nm）无法分辨突触，不能直接用于马雷所需的突触级别连接组。
+          <strong>马雷 vs 骆清铭</strong>：上下游关系。骆清铭做"原材料生产"（成像数据），马雷做"数据加工制造"（仿真建模）。注意：fMOST 光学分辨率（~300nm）无法直接分辨突触；但骆清铭团队已发展 <strong>fMOST-EM 关联技术</strong>，先用 fMOST 获取全脑图谱，再对感兴趣区域进行电镜成像获取突触细节，可引导电镜采样，贡献突触级别数据，是上游数据生产的一环。
         </div>
 
         <h3>短期关注优先级</h3>
@@ -1875,7 +1892,7 @@
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <div><strong>【中】Eon Systems 融资状态核实</strong>（Michael Andregg，Halcyon Molecular / Fathom Radiant）— 核实K1 Investment记录有误后的真实投资方；跟踪B轮进展</div>
+            <div><strong>【中】Eon Systems 融资状态核实</strong>（Michael Andregg，Halcyon Molecular / Fathom Radiant）— 2025年种子轮由 Khosla Ventures 领投（已确认）；Khosla 同时持有 Zetta AI（上游）和 Eon Systems（中游）投资，产业链布局值得关注；跟踪B轮进展</div>
           </div>
           <div class="check-item check-pri-mid">
             <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
